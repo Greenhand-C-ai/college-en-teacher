@@ -1,0 +1,455 @@
+{"w": "be curious/ angry about", "pg": 314, "pos": "", "cn": "对…感到好奇 / 生气", "x": 0, "ph": [], "kind": "phrase", "i": 1}
+{"w": "come about", "pg": 314, "pos": "", "cn": "发生", "x": 0, "ph": [], "kind": "phrase", "i": 2}
+{"w": "bring ... about", "pg": 314, "pos": "", "cn": "引起", "x": 0, "ph": [], "kind": "phrase", "i": 3}
+{"w": "after all", "pg": 314, "pos": "", "cn": "毕竟;终究", "x": 0, "ph": [], "kind": "phrase", "i": 4}
+{"w": "lean against", "pg": 314, "pos": "", "cn": "倚靠", "x": 0, "ph": [], "kind": "phrase", "i": 5}
+{"w": "act/ serve as ...", "pg": 314, "pos": "", "cn": "充当", "x": 0, "ph": [], "kind": "phrase", "i": 6}
+{"w": "take/ regard/ view/ see/ look upon/ refer to/ think of ... as ...", "pg": 314, "pos": "", "cn": "把…看作或当作…", "x": 0, "ph": [], "kind": "phrase", "i": 7}
+{"w": "appoint ... as ...", "pg": 314, "pos": "", "cn": "委任;任命…为…", "x": 0, "ph": [], "kind": "phrase", "i": 8}
+{"w": "as a rule", "pg": 314, "pos": "", "cn": "一般来说", "x": 0, "ph": [], "kind": "phrase", "i": 9}
+{"w": "as a whole", "pg": 314, "pos": "", "cn": "整个说来", "x": 0, "ph": [], "kind": "phrase", "i": 10}
+{"w": "guess at", "pg": 314, "pos": "", "cn": "猜测", "x": 0, "ph": [], "kind": "phrase", "i": 11}
+{"w": "come at", "pg": 314, "pos": "", "cn": "攻击;袭击;得到", "x": 0, "ph": [], "kind": "phrase", "i": 12}
+{"w": "stare/ look/ glance/ glare/ gaze at", "pg": 314, "pos": "", "cn": "盯;看", "x": 0, "ph": [], "kind": "phrase", "i": 13}
+{"w": "aim at", "pg": 314, "pos": "", "cn": "目标 / 目的为", "x": 0, "ph": [], "kind": "phrase", "i": 14}
+{"w": "weep/ wonder/ be pleased/ be angry/ be glad/ be amazed ... at", "pg": 314, "pos": "", "cn": "因看到或听到…而哭泣 / 吃惊…", "x": 0, "ph": [], "kind": "phrase", "i": 15}
+{"w": "at the thought/ the sight of ...", "pg": 314, "pos": "", "cn": "听到或看到…", "x": 0, "ph": [], "kind": "phrase", "i": 16}
+{"w": "at the speed/ the rate/ the cost/ the expense/ the price of ...", "pg": 314, "pos": "", "cn": "以…速度 / 率 / 代价 / 价格等", "x": 0, "ph": [], "kind": "phrase", "i": 17}
+{"w": "at the mercy of", "pg": 314, "pos": "", "cn": "任…摆布", "x": 0, "ph": [], "kind": "phrase", "i": 18}
+{"w": "at the request of", "pg": 314, "pos": "", "cn": "根据某人的请求", "x": 0, "ph": [], "kind": "phrase", "i": 19}
+{"w": "at first glance/ first sight", "pg": 314, "pos": "", "cn": "乍一看", "x": 0, "ph": [], "kind": "phrase", "i": 20}
+{"w": "at one's convenience", "pg": 314, "pos": "", "cn": "在某人方便的时候", "x": 0, "ph": [], "kind": "phrase", "i": 21}
+{"w": "at birth", "pg": 314, "pos": "", "cn": "在出生时候", "x": 0, "ph": [], "kind": "phrase", "i": 22}
+{"w": "at a special discount", "pg": 314, "pos": "", "cn": "特价", "x": 0, "ph": [], "kind": "phrase", "i": 23}
+{"w": "at the beginning/ the end of", "pg": 314, "pos": "", "cn": "在…开始 / 结束的时候", "x": 0, "ph": [], "kind": "phrase", "i": 24}
+{"w": "at the meeting/ the wedding/ the lecture/ the party/ concert", "pg": 314, "pos": "", "cn": "在各种集会上", "x": 0, "ph": [], "kind": "phrase", "i": 25}
+{"w": "(buy two) at a time", "pg": 314, "pos": "", "cn": "一次（买两个）", "x": 0, "ph": [], "kind": "phrase", "i": 26}
+{"w": "all at once", "pg": 314, "pos": "", "cn": "突然", "x": 0, "ph": [], "kind": "phrase", "i": 27}
+{"w": "at peace/ rest/ breakfast/ war/ work/ play", "pg": 314, "pos": "", "cn": "处于和平 / 安息…状态;忙于（工作等）", "x": 0, "ph": [], "kind": "phrase", "i": 28}
+{"w": "at a loss (for words)", "pg": 314, "pos": "", "cn": "不知所措", "x": 0, "ph": [], "kind": "phrase", "i": 29}
+{"w": "give ... away", "pg": 314, "pos": "", "cn": "赠送;泄露", "x": 0, "ph": [], "kind": "phrase", "i": 30}
+{"w": "put ... away", "pg": 314, "pos": "", "cn": "把…收拾起来;储存", "x": 0, "ph": [], "kind": "phrase", "i": 31}
+{"w": "do away with", "pg": 314, "pos": "", "cn": "废除;消除;终结", "x": 0, "ph": [], "kind": "phrase", "i": 32}
+{"w": "increase by 5%", "pg": 314, "pos": "", "cn": "增长了 5%", "x": 0, "ph": [], "kind": "phrase", "i": 33}
+{"w": "by machine/ hand", "pg": 314, "pos": "", "cn": "用机器 / 人工", "x": 0, "ph": [], "kind": "phrase", "i": 34}
+{"w": "by accident/ chance", "pg": 314, "pos": "", "cn": "意外地;偶然地", "x": 0, "ph": [], "kind": "phrase", "i": 35}
+{"w": "by ... means/ by means of/ by way of", "pg": 314, "pos": "", "cn": "通过…手段", "x": 0, "ph": [], "kind": "phrase", "i": 36}
+{"w": "pay sb. by the hour", "pg": 314, "pos": "", "cn": "按小时付某人工资", "x": 0, "ph": [], "kind": "phrase", "i": 37}
+{"w": "mean sth. by sth.", "pg": 314, "pos": "", "cn": "通过…意指…", "x": 0, "ph": [], "kind": "phrase", "i": 38}
+{"w": "by nature/ birth", "pg": 314, "pos": "", "cn": "天生 / 生来", "x": 0, "ph": [], "kind": "phrase", "i": 39}
+{"w": "step by step", "pg": 314, "pos": "", "cn": "一步一步地", "x": 0, "ph": [], "kind": "phrase", "i": 40}
+{"w": "seize sb. by the collar/ hand", "pg": 314, "pos": "", "cn": "抓住某人的衣领 / 手", "x": 0, "ph": [], "kind": "phrase", "i": 41}
+{"w": "hunt/ look/ search for", "pg": 314, "pos": "", "cn": "寻找;追求", "x": 0, "ph": [], "kind": "phrase", "i": 42}
+{"w": "hope/ wish/ subscribe/ explore/ pray/ beg/ ask for", "pg": 314, "pos": "", "cn": "盼望 / 希望 / 预订…得到", "x": 0, "ph": [], "kind": "phrase", "i": 43}
+{"w": "fight/ struggle for", "pg": 314, "pos": "", "cn": "争取", "x": 0, "ph": [], "kind": "phrase", "i": 44}
+{"w": "head/ be headed/ dive/ leave/ make/ start out/ sail for ...", "pg": 314, "pos": "", "cn": "朝某目的地去", "x": 0, "ph": [], "kind": "phrase", "i": 45}
+{"w": "sit for", "pg": 314, "pos": "", "cn": "参加（考试）", "x": 0, "ph": [], "kind": "phrase", "i": 46}
+{"w": "enter for", "pg": 314, "pos": "", "cn": "参加（竞赛;活动等）;报名参加（比赛）", "x": 0, "ph": [], "kind": "phrase", "i": 47}
+{"w": "apply to sb. for", "pg": 314, "pos": "", "cn": "向…申请…", "x": 0, "ph": [], "kind": "phrase", "i": 48}
+{"w": "call for", "pg": 314, "pos": "", "cn": "要求;需要;提倡", "x": 0, "ph": [], "kind": "phrase", "i": 49}
+{"w": "appeal for", "pg": 314, "pos": "", "cn": "恳求;请求;要求", "x": 0, "ph": [], "kind": "phrase", "i": 50}
+{"w": "answer for/ be responsible for", "pg": 315, "pos": "", "cn": "对…负责", "x": 0, "ph": [], "kind": "phrase", "i": 1}
+{"w": "account for", "pg": 315, "pos": "", "cn": "对…作出解释;说明…的原因;（比例）占", "x": 0, "ph": [], "kind": "phrase", "i": 2}
+{"w": "there is a need for", "pg": 315, "pos": "", "cn": "需要", "x": 0, "ph": [], "kind": "phrase", "i": 3}
+{"w": "reach (out) for", "pg": 315, "pos": "", "cn": "伸手去拿;急切寻求", "x": 0, "ph": [], "kind": "phrase", "i": 4}
+{"w": "run for (mayor)", "pg": 315, "pos": "", "cn": "竞选（市长）", "x": 0, "ph": [], "kind": "phrase", "i": 5}
+{"w": "be dying/ eager/ anxious/ hungry/ thirsty/ greedy for", "pg": 315, "pos": "", "cn": "渴望", "x": 0, "ph": [], "kind": "phrase", "i": 6}
+{"w": "be fit/ suitable/ qualified for", "pg": 315, "pos": "", "cn": "适合于 / 有担任…的资格", "x": 0, "ph": [], "kind": "phrase", "i": 7}
+{"w": "be meant/ intended for", "pg": 315, "pos": "", "cn": "专门为…准备", "x": 0, "ph": [], "kind": "phrase", "i": 8}
+{"w": "for the good/ the benefit/ the sake of", "pg": 315, "pos": "", "cn": "为了…的好 / 利益 / 缘故", "x": 0, "ph": [], "kind": "phrase", "i": 9}
+{"w": "for fear of", "pg": 315, "pos": "", "cn": "为了避免;唯恐", "x": 0, "ph": [], "kind": "phrase", "i": 10}
+{"w": "have a(n) gift/ talent/ instinct for sth.", "pg": 315, "pos": "", "cn": "有某方面天赋或本能", "x": 0, "ph": [], "kind": "phrase", "i": 11}
+{"w": "have an appetite for sth.", "pg": 315, "pos": "", "cn": "爱好", "x": 0, "ph": [], "kind": "phrase", "i": 12}
+{"w": "buy/ sell/ pay/ offer/ take/ charge/ trade/ want ... for ...", "pg": 315, "pos": "", "cn": "买卖;交易", "x": 0, "ph": [], "kind": "phrase", "i": 13}
+{"w": "mistake a for b", "pg": 315, "pos": "", "cn": "把 A 错认为 B;错把 A 当作 B", "x": 0, "ph": [], "kind": "phrase", "i": 14}
+{"w": "take ... for granted", "pg": 315, "pos": "", "cn": "想当然", "x": 0, "ph": [], "kind": "phrase", "i": 15}
+{"w": "but for", "pg": 315, "pos": "", "cn": "要不是;假如没有（常和虚拟语气一起使用）", "x": 1, "ph": [], "kind": "phrase", "i": 16}
+{"w": "for all", "pg": 315, "pos": "", "cn": "尽管;虽然", "x": 0, "ph": [], "kind": "phrase", "i": 17}
+{"w": "for the most part", "pg": 315, "pos": "", "cn": "多半;就绝大部分而言;大多;大半", "x": 0, "ph": [], "kind": "phrase", "i": 18}
+{"w": "sing high praise for", "pg": 315, "pos": "", "cn": "高度赞扬", "x": 0, "ph": [], "kind": "phrase", "i": 19}
+{"w": "the reason for", "pg": 315, "pos": "", "cn": "…的原因", "x": 0, "ph": [], "kind": "phrase", "i": 20}
+{"w": "train sb. for sth.", "pg": 315, "pos": "", "cn": "为某事训练某人", "x": 0, "ph": [], "kind": "phrase", "i": 21}
+{"w": "for the time being", "pg": 315, "pos": "", "cn": "暂时;眼下", "x": 0, "ph": [], "kind": "phrase", "i": 22}
+{"w": "for the moment", "pg": 315, "pos": "", "cn": "暂时;目前", "x": 0, "ph": [], "kind": "phrase", "i": 23}
+{"w": "ban/ prevent/ hold back/ keep/ prohibit sb. from (doing) sth.", "pg": 315, "pos": "", "cn": "禁止 / 阻止某人（做）某事", "x": 0, "ph": [], "kind": "phrase", "i": 24}
+{"w": "excuse sb. from (doing) sth.", "pg": 315, "pos": "", "cn": "使免除责任;使免于;允许不", "x": 0, "ph": [], "kind": "phrase", "i": 25}
+{"w": "protect sb. from sth.", "pg": 315, "pos": "", "cn": "挡住;保护…使不受…", "x": 0, "ph": [], "kind": "phrase", "i": 26}
+{"w": "apart from", "pg": 315, "pos": "", "cn": "除了", "x": 0, "ph": [], "kind": "phrase", "i": 27}
+{"w": "in horror/ terror/ fear/ pain/ surprise/ astonishment/ amazement", "pg": 315, "pos": "", "cn": "处于…状态", "x": 0, "ph": [], "kind": "phrase", "i": 28}
+{"w": "in alarm/ panic/ distress/ despair/ anger/ trouble", "pg": 315, "pos": "", "cn": "处于…状态", "x": 0, "ph": [], "kind": "phrase", "i": 29}
+{"w": "in curiosity/ silence/ peace/ deep thought/ danger/ debt", "pg": 315, "pos": "", "cn": "处于…状态", "x": 0, "ph": [], "kind": "phrase", "i": 30}
+{"w": "in return (for sth.)", "pg": 315, "pos": "", "cn": "作为（…）报答;反过来", "x": 0, "ph": [], "kind": "phrase", "i": 31}
+{"w": "in turn", "pg": 315, "pos": "", "cn": "依次;轮流;相应地;转而", "x": 0, "ph": [], "kind": "phrase", "i": 32}
+{"w": "in red", "pg": 315, "pos": "", "cn": "穿红衣;用红色;用红笔", "x": 0, "ph": [], "kind": "phrase", "i": 33}
+{"w": "in pencil/ pen", "pg": 315, "pos": "", "cn": "用铅笔 / 钢笔", "x": 0, "ph": [], "kind": "phrase", "i": 34}
+{"w": "in principle", "pg": 315, "pos": "", "cn": "原则上;基本上", "x": 0, "ph": [], "kind": "phrase", "i": 35}
+{"w": "in theory", "pg": 315, "pos": "", "cn": "理论上", "x": 0, "ph": [], "kind": "phrase", "i": 36}
+{"w": "in progress", "pg": 315, "pos": "", "cn": "进行中", "x": 0, "ph": [], "kind": "phrase", "i": 37}
+{"w": "in pairs/ twos and threes", "pg": 315, "pos": "", "cn": "成对地;成双地;两个两个地 / 三三两两地", "x": 0, "ph": [], "kind": "phrase", "i": 38}
+{"w": "in large numbers/ large quantities", "pg": 315, "pos": "", "cn": "成群;大批量地", "x": 0, "ph": [], "kind": "phrase", "i": 39}
+{"w": "in advance/ ahead of time", "pg": 315, "pos": "", "cn": "预先;事先;提前", "x": 0, "ph": [], "kind": "phrase", "i": 40}
+{"w": "in detail", "pg": 315, "pos": "", "cn": "详细地", "x": 0, "ph": [], "kind": "phrase", "i": 41}
+{"w": "in cash", "pg": 315, "pos": "", "cn": "用现金", "x": 0, "ph": [], "kind": "phrase", "i": 42}
+{"w": "in place/ position", "pg": 315, "pos": "", "cn": "在适当位置;准备就绪", "x": 0, "ph": [], "kind": "phrase", "i": 43}
+{"w": "in public", "pg": 315, "pos": "", "cn": "公开地;当众;大庭广众", "x": 0, "ph": [], "kind": "phrase", "i": 44}
+{"w": "in private", "pg": 315, "pos": "", "cn": "私下地", "x": 0, "ph": [], "kind": "phrase", "i": 45}
+{"w": "in part = partly", "pg": 315, "pos": "", "cn": "在某种程度上;部分地", "x": 0, "ph": [], "kind": "phrase", "i": 46}
+{"w": "in particular", "pg": 315, "pos": "", "cn": "尤其;特别", "x": 0, "ph": [], "kind": "phrase", "i": 47}
+{"w": "in brief/ short", "pg": 315, "pos": "", "cn": "简单地说;简而言之;总之", "x": 0, "ph": [], "kind": "phrase", "i": 48}
+{"w": "in general", "pg": 315, "pos": "", "cn": "通常;大体上;一般而言;总的来说", "x": 0, "ph": [], "kind": "phrase", "i": 49}
+{"w": "in vain", "pg": 315, "pos": "", "cn": "白费地;徒劳无益地;无效果", "x": 0, "ph": [], "kind": "phrase", "i": 50}
+{"w": "in total/ all", "pg": 315, "pos": "", "cn": "总计;合计", "x": 0, "ph": [], "kind": "phrase", "i": 51}
+{"w": "in a whisper/ a low voice", "pg": 315, "pos": "", "cn": "低语;轻声", "x": 0, "ph": [], "kind": "phrase", "i": 52}
+{"w": "in a ... state", "pg": 315, "pos": "", "cn": "处于…状态", "x": 0, "ph": [], "kind": "phrase", "i": 53}
+{"w": "in a ... manner/ way", "pg": 315, "pos": "", "cn": "以一种…的方式", "x": 0, "ph": [], "kind": "phrase", "i": 54}
+{"w": "in ... aspect/ respect/ regard/ way", "pg": 315, "pos": "", "cn": "在…方面", "x": 0, "ph": [], "kind": "phrase", "i": 55}
+{"w": "in my opinion/ view", "pg": 315, "pos": "", "cn": "依我看来;据我看来", "x": 0, "ph": [], "kind": "phrase", "i": 56}
+{"w": "in the long run", "pg": 315, "pos": "", "cn": "从长远来看;终究", "x": 0, "ph": [], "kind": "phrase", "i": 57}
+{"w": "in the meantime/ meanwhile", "pg": 315, "pos": "", "cn": "同时;与此同时", "x": 0, "ph": [], "kind": "phrase", "i": 58}
+{"w": "in one's twenties/ in the twenties", "pg": 315, "pos": "", "cn": "在某人二十几岁时 / 在二十年代", "x": 0, "ph": [], "kind": "phrase", "i": 59}
+{"w": "in any case", "pg": 315, "pos": "", "cn": "无论如何;不管怎样", "x": 0, "ph": [], "kind": "phrase", "i": 60}
+{"w": "in case (of ...)", "pg": 315, "pos": "", "cn": "假使;免得;以防", "x": 0, "ph": [], "kind": "phrase", "i": 61}
+{"w": "in tears", "pg": 315, "pos": "", "cn": "流着泪;涕泪泣下;含着眼泪", "x": 0, "ph": [], "kind": "phrase", "i": 62}
+{"w": "in furs", "pg": 315, "pos": "", "cn": "穿着裘皮", "x": 0, "ph": [], "kind": "phrase", "i": 63}
+{"w": "in good condition", "pg": 315, "pos": "", "cn": "情况良好;完好;完好无缺", "x": 0, "ph": [], "kind": "phrase", "i": 64}
+{"w": "in good health", "pg": 316, "pos": "", "cn": "身体好;健康", "x": 0, "ph": [], "kind": "phrase", "i": 1}
+{"w": "in power/ office", "pg": 316, "pos": "", "cn": "当权的;在掌权;在执政", "x": 0, "ph": [], "kind": "phrase", "i": 2}
+{"w": "in use", "pg": 316, "pos": "", "cn": "在使用中", "x": 0, "ph": [], "kind": "phrase", "i": 3}
+{"w": "in effect", "pg": 316, "pos": "", "cn": "有效;实际上;事实上", "x": 0, "ph": [], "kind": "phrase", "i": 4}
+{"w": "in force", "pg": 316, "pos": "", "cn": "生效的;有效的", "x": 0, "ph": [], "kind": "phrase", "i": 5}
+{"w": "in order", "pg": 316, "pos": "", "cn": "按次序的;合乎程序的;井然有序", "x": 0, "ph": [], "kind": "phrase", "i": 6}
+{"w": "in disorder", "pg": 316, "pos": "", "cn": "混乱;紊乱;七零八落", "x": 0, "ph": [], "kind": "phrase", "i": 7}
+{"w": "in a mess", "pg": 316, "pos": "", "cn": "零乱;肮脏;陷于窘境;乱糟糟", "x": 0, "ph": [], "kind": "phrase", "i": 8}
+{"w": "in great need/ demand (of sb. or sth.)", "pg": 316, "pos": "", "cn": "急需", "x": 0, "ph": [], "kind": "phrase", "i": 9}
+{"w": "in this stage/ period", "pg": 316, "pos": "", "cn": "在这个阶段", "x": 0, "ph": [], "kind": "phrase", "i": 10}
+{"w": "in sight/ view", "pg": 316, "pos": "", "cn": "在即;在望;看得见;被看到", "x": 0, "ph": [], "kind": "phrase", "i": 11}
+{"w": "in that", "pg": 316, "pos": "", "cn": "因为;在…方面", "x": 0, "ph": [], "kind": "phrase", "i": 12}
+{"w": "in height/ width/ depth/ area ...", "pg": 316, "pos": "", "cn": "在高度 / 宽度 / 深度 / 面积…方面", "x": 0, "ph": [], "kind": "phrase", "i": 13}
+{"w": "in itself", "pg": 316, "pos": "", "cn": "在本质上;本身", "x": 0, "ph": [], "kind": "phrase", "i": 14}
+{"w": "in the course of", "pg": 316, "pos": "", "cn": "在…期间;在…过程中", "x": 0, "ph": [], "kind": "phrase", "i": 15}
+{"w": "in the possession of", "pg": 316, "pos": "", "cn": "在…控制 / 支配下;被…拥有 / 占有", "x": 0, "ph": [], "kind": "phrase", "i": 16}
+{"w": "in the charge of", "pg": 316, "pos": "", "cn": "受…管理;由…负责", "x": 0, "ph": [], "kind": "phrase", "i": 17}
+{"w": "in the control of", "pg": 316, "pos": "", "cn": "由…控制;由…管理;由…负责", "x": 0, "ph": [], "kind": "phrase", "i": 18}
+{"w": "in the form of", "pg": 316, "pos": "", "cn": "用…的形式", "x": 0, "ph": [], "kind": "phrase", "i": 19}
+{"w": "in the shape of", "pg": 316, "pos": "", "cn": "以…形状出现;呈…形状", "x": 0, "ph": [], "kind": "phrase", "i": 20}
+{"w": "in (the) light of", "pg": 316, "pos": "", "cn": "根据", "x": 0, "ph": [], "kind": "phrase", "i": 21}
+{"w": "in (the) face of", "pg": 316, "pos": "", "cn": "面对", "x": 0, "ph": [], "kind": "phrase", "i": 22}
+{"w": "in the direction of", "pg": 316, "pos": "", "cn": "朝…方向;往", "x": 0, "ph": [], "kind": "phrase", "i": 23}
+{"w": "in many ways", "pg": 316, "pos": "", "cn": "在许多方面", "x": 0, "ph": [], "kind": "phrase", "i": 24}
+{"w": "in a way/ a sense", "pg": 316, "pos": "", "cn": "在某种程度上;在某种意义上", "x": 0, "ph": [], "kind": "phrase", "i": 25}
+{"w": "in a circle", "pg": 316, "pos": "", "cn": "围成圈;绕圈", "x": 0, "ph": [], "kind": "phrase", "i": 26}
+{"w": "in a straight line", "pg": 316, "pos": "", "cn": "在一条直线上;呈直线", "x": 0, "ph": [], "kind": "phrase", "i": 27}
+{"w": "in line", "pg": 316, "pos": "", "cn": "成一直线;一致;协调;有秩序", "x": 0, "ph": [], "kind": "phrase", "i": 28}
+{"w": "in the open air", "pg": 316, "pos": "", "cn": "在户外", "x": 0, "ph": [], "kind": "phrase", "i": 29}
+{"w": "in answer/ response/ reply to", "pg": 316, "pos": "", "cn": "回答;应答;响应", "x": 0, "ph": [], "kind": "phrase", "i": 30}
+{"w": "in regard/ reference to", "pg": 316, "pos": "", "cn": "关于", "x": 0, "ph": [], "kind": "phrase", "i": 31}
+{"w": "lie in", "pg": 316, "pos": "", "cn": "在于;位于;躺在", "x": 0, "ph": [], "kind": "phrase", "i": 32}
+{"w": "consist in", "pg": 316, "pos": "", "cn": "存在于…中", "x": 0, "ph": [], "kind": "phrase", "i": 33}
+{"w": "believe in = have belief in = have faith in", "pg": 316, "pos": "", "cn": "相信;信任", "x": 0, "ph": [], "kind": "phrase", "i": 34}
+{"w": "result in", "pg": 316, "pos": "", "cn": "引起;导致;以…为结局", "x": 0, "ph": [], "kind": "phrase", "i": 35}
+{"w": "end in", "pg": 316, "pos": "", "cn": "以…为结果;落得", "x": 0, "ph": [], "kind": "phrase", "i": 36}
+{"w": "end up in", "pg": 316, "pos": "", "cn": "以…结束;以…告终;以…收场", "x": 0, "ph": [], "kind": "phrase", "i": 37}
+{"w": "join (sb.) in/ participate in/ take part in", "pg": 316, "pos": "", "cn": "参加…;参与…活动", "x": 0, "ph": [], "kind": "phrase", "i": 38}
+{"w": "major in", "pg": 316, "pos": "", "cn": "主修;专修;专攻", "x": 0, "ph": [], "kind": "phrase", "i": 39}
+{"w": "specialize in", "pg": 316, "pos": "", "cn": "专攻;以…为专业;精通", "x": 0, "ph": [], "kind": "phrase", "i": 40}
+{"w": "persevere in", "pg": 316, "pos": "", "cn": "坚持;坚持不懈", "x": 0, "ph": [], "kind": "phrase", "i": 41}
+{"w": "persist in", "pg": 316, "pos": "", "cn": "坚持;偏要;固执于", "x": 0, "ph": [], "kind": "phrase", "i": 42}
+{"w": "be strict in", "pg": 316, "pos": "", "cn": "在…方面严格要求", "x": 0, "ph": [], "kind": "phrase", "i": 43}
+{"w": "be deep/ lost/ buried in", "pg": 316, "pos": "", "cn": "埋头于;深陷入", "x": 0, "ph": [], "kind": "phrase", "i": 44}
+{"w": "be absorbed in", "pg": 316, "pos": "", "cn": "全神贯注于;专心致志于;出神;只顾", "x": 0, "ph": [], "kind": "phrase", "i": 45}
+{"w": "be active in", "pg": 316, "pos": "", "cn": "积极参与", "x": 0, "ph": [], "kind": "phrase", "i": 46}
+{"w": "be caught in", "pg": 316, "pos": "", "cn": "遇到;陷入;淋雨", "x": 0, "ph": [], "kind": "phrase", "i": 47}
+{"w": "be involved in", "pg": 316, "pos": "", "cn": "涉及;卷入", "x": 0, "ph": [], "kind": "phrase", "i": 48}
+{"w": "be engaged in", "pg": 316, "pos": "", "cn": "从事于;务;搞;干", "x": 0, "ph": [], "kind": "phrase", "i": 49}
+{"w": "be trapped/ stranded/ stuck in", "pg": 316, "pos": "", "cn": "被困在", "x": 0, "ph": [], "kind": "phrase", "i": 50}
+{"w": "be wrapped up in", "pg": 316, "pos": "", "cn": "被包藏于;埋头于;醉心", "x": 0, "ph": [], "kind": "phrase", "i": 51}
+{"w": "be lacking in", "pg": 316, "pos": "", "cn": "缺乏…;缺少…;需要…", "x": 0, "ph": [], "kind": "phrase", "i": 52}
+{"w": "be lame/ blind in", "pg": 316, "pos": "", "cn": "在…身体部位跛 / 瘸 / 瞎", "x": 0, "ph": [], "kind": "phrase", "i": 53}
+{"w": "be rich/ high in", "pg": 316, "pos": "", "cn": "含有丰富的…;富于", "x": 0, "ph": [], "kind": "phrase", "i": 54}
+{"w": "a(n) increase/ decrease/ decline in sth.", "pg": 316, "pos": "", "cn": "在…有所增加 / 减少", "x": 0, "ph": [], "kind": "phrase", "i": 55}
+{"w": "in bad weather", "pg": 316, "pos": "", "cn": "在恶劣的天气里", "x": 0, "ph": [], "kind": "phrase", "i": 56}
+{"w": "not in the least", "pg": 316, "pos": "", "cn": "毫不;全无;一点也不", "x": 0, "ph": [], "kind": "phrase", "i": 57}
+{"w": "see a lei feng in him", "pg": 316, "pos": "", "cn": "在他身上看到一个雷锋的形象", "x": 0, "ph": [], "kind": "phrase", "i": 58}
+{"w": "get into", "pg": 316, "pos": "", "cn": "进入;陷入;养成", "x": 0, "ph": [], "kind": "phrase", "i": 59}
+{"w": "come into", "pg": 316, "pos": "", "cn": "进入;加入", "x": 0, "ph": [], "kind": "phrase", "i": 60}
+{"w": "bring ... into", "pg": 316, "pos": "", "cn": "使开始;使进入某种状态", "x": 0, "ph": [], "kind": "phrase", "i": 61}
+{"w": "run into/ bump into (come across)", "pg": 316, "pos": "", "cn": "碰见", "x": 0, "ph": [], "kind": "phrase", "i": 62}
+{"w": "be of benefit/ help/ value/ use/ service to sb. or sth.", "pg": 316, "pos": "", "cn": "对…有益 / 有用", "x": 0, "ph": [], "kind": "phrase", "i": 63}
+{"w": "be of importance to", "pg": 316, "pos": "", "cn": "对…很重要", "x": 0, "ph": [], "kind": "phrase", "i": 64}
+{"w": "be of an age", "pg": 316, "pos": "", "cn": "同龄", "x": 0, "ph": [], "kind": "phrase", "i": 65}
+{"w": "be of different sizes", "pg": 316, "pos": "", "cn": "大小;尺寸不同", "x": 0, "ph": [], "kind": "phrase", "i": 66}
+{"w": "be ignorant of", "pg": 316, "pos": "", "cn": "对…无所知;对…完全无知;对…一窍不通", "x": 0, "ph": [], "kind": "phrase", "i": 67}
+{"w": "be independent of", "pg": 316, "pos": "", "cn": "不依赖…;独立于…", "x": 0, "ph": [], "kind": "phrase", "i": 68}
+{"w": "be confident of", "pg": 316, "pos": "", "cn": "对…有信心;确信", "x": 0, "ph": [], "kind": "phrase", "i": 69}
+{"w": "be sure/ certain of", "pg": 316, "pos": "", "cn": "确信;对…有把握", "x": 0, "ph": [], "kind": "phrase", "i": 70}
+{"w": "be free of", "pg": 316, "pos": "", "cn": "免于;无…的;摆脱…的", "x": 0, "ph": [], "kind": "phrase", "i": 71}
+{"w": "be clear of", "pg": 316, "pos": "", "cn": "无…的;摆脱…的", "x": 0, "ph": [], "kind": "phrase", "i": 72}
+{"w": "be considerate of", "pg": 317, "pos": "", "cn": "体贴的;体谅的;深思熟虑", "x": 0, "ph": [], "kind": "phrase", "i": 1}
+{"w": "be (un)conscious/ (un)aware of", "pg": 317, "pos": "", "cn": "（不）知道;（没）意识到;（没）察觉到", "x": 0, "ph": [], "kind": "phrase", "i": 2}
+{"w": "be ashamed of", "pg": 317, "pos": "", "cn": "对…感到羞愧;对…惭愧", "x": 0, "ph": [], "kind": "phrase", "i": 3}
+{"w": "be jealous of", "pg": 317, "pos": "", "cn": "妒忌;羡慕", "x": 0, "ph": [], "kind": "phrase", "i": 4}
+{"w": "be proud of", "pg": 317, "pos": "", "cn": "自豪;以…而骄傲", "x": 0, "ph": [], "kind": "phrase", "i": 5}
+{"w": "be tired of/ be fed up with", "pg": 317, "pos": "", "cn": "厌烦;腻;倦", "x": 0, "ph": [], "kind": "phrase", "i": 6}
+{"w": "be worthy of", "pg": 317, "pos": "", "cn": "值得;配得上;当之无愧;相称", "x": 0, "ph": [], "kind": "phrase", "i": 7}
+{"w": "be capable of", "pg": 317, "pos": "", "cn": "能够", "x": 0, "ph": [], "kind": "phrase", "i": 8}
+{"w": "in honour of", "pg": 317, "pos": "", "cn": "为纪念;为庆祝", "x": 0, "ph": [], "kind": "phrase", "i": 9}
+{"w": "in memory of", "pg": 317, "pos": "", "cn": "为纪念", "x": 0, "ph": [], "kind": "phrase", "i": 10}
+{"w": "in control of", "pg": 317, "pos": "", "cn": "控制;管理;掌握", "x": 0, "ph": [], "kind": "phrase", "i": 11}
+{"w": "in possession of", "pg": 317, "pos": "", "cn": "拥有;持有", "x": 0, "ph": [], "kind": "phrase", "i": 12}
+{"w": "in charge of", "pg": 317, "pos": "", "cn": "主管;负责;照料", "x": 0, "ph": [], "kind": "phrase", "i": 13}
+{"w": "in celebration of", "pg": 317, "pos": "", "cn": "为庆祝…", "x": 0, "ph": [], "kind": "phrase", "i": 14}
+{"w": "in search of", "pg": 317, "pos": "", "cn": "寻找;搜寻", "x": 0, "ph": [], "kind": "phrase", "i": 15}
+{"w": "in need/ demand of", "pg": 317, "pos": "", "cn": "需要…", "x": 0, "ph": [], "kind": "phrase", "i": 16}
+{"w": "in hope of", "pg": 317, "pos": "", "cn": "怀着…的希望", "x": 0, "ph": [], "kind": "phrase", "i": 17}
+{"w": "in place of", "pg": 317, "pos": "", "cn": "代替", "x": 0, "ph": [], "kind": "phrase", "i": 18}
+{"w": "in spite of", "pg": 317, "pos": "", "cn": "虽然;尽管…;不顾", "x": 0, "ph": [], "kind": "phrase", "i": 19}
+{"w": "in terms of", "pg": 317, "pos": "", "cn": "依据;按照;在…方面;以…措词;用…的话;就…而言", "x": 0, "ph": [], "kind": "phrase", "i": 20}
+{"w": "in view of", "pg": 317, "pos": "", "cn": "由于;鉴于;基于", "x": 0, "ph": [], "kind": "phrase", "i": 21}
+{"w": "in favour of", "pg": 317, "pos": "", "cn": "支持;赞成", "x": 0, "ph": [], "kind": "phrase", "i": 22}
+{"w": "(dis)approve of", "pg": 317, "pos": "", "cn": "（不）赞成;赞同", "x": 0, "ph": [], "kind": "phrase", "i": 23}
+{"w": "allow of", "pg": 317, "pos": "", "cn": "容许;允许", "x": 0, "ph": [], "kind": "phrase", "i": 24}
+{"w": "smell of", "pg": 317, "pos": "", "cn": "带有…气味;带有某种令人不快的迹象", "x": 0, "ph": [], "kind": "phrase", "i": 25}
+{"w": "consist of", "pg": 317, "pos": "", "cn": "由…组成;包括", "x": 0, "ph": [], "kind": "phrase", "i": 26}
+{"w": "be made up of", "pg": 317, "pos": "", "cn": "由…组成", "x": 0, "ph": [], "kind": "phrase", "i": 27}
+{"w": "be composed of", "pg": 317, "pos": "", "cn": "由…组成", "x": 0, "ph": [], "kind": "phrase", "i": 28}
+{"w": "complain of", "pg": 317, "pos": "", "cn": "抱怨;诉苦", "x": 0, "ph": [], "kind": "phrase", "i": 29}
+{"w": "have no idea of", "pg": 317, "pos": "", "cn": "不知道;不了解", "x": 0, "ph": [], "kind": "phrase", "i": 30}
+{"w": "have none of", "pg": 317, "pos": "", "cn": "不允许;不同意;不理", "x": 0, "ph": [], "kind": "phrase", "i": 31}
+{"w": "have a good/ high opinion of", "pg": 317, "pos": "", "cn": "认为…很好;对…有好的看法;高度评价", "x": 0, "ph": [], "kind": "phrase", "i": 32}
+{"w": "take advantage of", "pg": 317, "pos": "", "cn": "利用;占…的便宜", "x": 0, "ph": [], "kind": "phrase", "i": 33}
+{"w": "on account of", "pg": 317, "pos": "", "cn": "由于;基于", "x": 0, "ph": [], "kind": "phrase", "i": 34}
+{"w": "for lack of", "pg": 317, "pos": "", "cn": "因缺乏", "x": 0, "ph": [], "kind": "phrase", "i": 35}
+{"w": "regardless of", "pg": 317, "pos": "", "cn": "不管;不顾", "x": 0, "ph": [], "kind": "phrase", "i": 36}
+{"w": "go on a tour of", "pg": 317, "pos": "", "cn": "到…旅游;在…巡回演出", "x": 0, "ph": [], "kind": "phrase", "i": 37}
+{"w": "sth. is true of sb.", "pg": 317, "pos": "", "cn": "对…适用;对某人而言是正确的", "x": 0, "ph": [], "kind": "phrase", "i": 38}
+{"w": "sth. is typical of sb.", "pg": 317, "pos": "", "cn": "是…的典型特征", "x": 0, "ph": [], "kind": "phrase", "i": 39}
+{"w": "on the increase", "pg": 317, "pos": "", "cn": "正在增加之中;不断增加", "x": 0, "ph": [], "kind": "phrase", "i": 40}
+{"w": "on the rise", "pg": 317, "pos": "", "cn": "在上涨（增长）;蓬勃高涨", "x": 0, "ph": [], "kind": "phrase", "i": 41}
+{"w": "on the decline", "pg": 317, "pos": "", "cn": "在消减;在衰退", "x": 0, "ph": [], "kind": "phrase", "i": 42}
+{"w": "on the run/ go", "pg": 317, "pos": "", "cn": "忙碌;奔波;跑着", "x": 0, "ph": [], "kind": "phrase", "i": 43}
+{"w": "on the alert", "pg": 317, "pos": "", "cn": "警戒着;随时准备着;密切注意着", "x": 0, "ph": [], "kind": "phrase", "i": 44}
+{"w": "on average", "pg": 317, "pos": "", "cn": "平均而言;一般来说;通常;平均来讲", "x": 0, "ph": [], "kind": "phrase", "i": 45}
+{"w": "on this occasion", "pg": 317, "pos": "", "cn": "在这场合", "x": 0, "ph": [], "kind": "phrase", "i": 46}
+{"w": "on a journey (to some place)", "pg": 317, "pos": "", "cn": "在去…旅途中", "x": 0, "ph": [], "kind": "phrase", "i": 47}
+{"w": "on a visit (to some place)", "pg": 317, "pos": "", "cn": "在访问…当中", "x": 0, "ph": [], "kind": "phrase", "i": 48}
+{"w": "on a flight (to some place)", "pg": 317, "pos": "", "cn": "在飞行中;在航班上", "x": 0, "ph": [], "kind": "phrase", "i": 49}
+{"w": "on a voyage (to some place)", "pg": 317, "pos": "", "cn": "在航海中", "x": 0, "ph": [], "kind": "phrase", "i": 50}
+{"w": "on a tour (of some place)", "pg": 317, "pos": "", "cn": "游览", "x": 0, "ph": [], "kind": "phrase", "i": 51}
+{"w": "on the whole", "pg": 317, "pos": "", "cn": "大体上;基本上;总的来看（说）;大抵;大致如此", "x": 0, "ph": [], "kind": "phrase", "i": 52}
+{"w": "on holiday/ vacation", "pg": 317, "pos": "", "cn": "在度假", "x": 0, "ph": [], "kind": "phrase", "i": 53}
+{"w": "on leave", "pg": 317, "pos": "", "cn": "在休假", "x": 0, "ph": [], "kind": "phrase", "i": 54}
+{"w": "on duty", "pg": 317, "pos": "", "cn": "在值班;在上班", "x": 0, "ph": [], "kind": "phrase", "i": 55}
+{"w": "on watch", "pg": 317, "pos": "", "cn": "在值班;在监视", "x": 0, "ph": [], "kind": "phrase", "i": 56}
+{"w": "on the watch (for ...)", "pg": 317, "pos": "", "cn": "提防;警惕;当心", "x": 0, "ph": [], "kind": "phrase", "i": 57}
+{"w": "on show/ display/ exhibition", "pg": 317, "pos": "", "cn": "在展出中", "x": 0, "ph": [], "kind": "phrase", "i": 58}
+{"w": "on a diet", "pg": 317, "pos": "", "cn": "吃规定的饮食", "x": 0, "ph": [], "kind": "phrase", "i": 59}
+{"w": "on credit", "pg": 317, "pos": "", "cn": "赊欠;赊账", "x": 0, "ph": [], "kind": "phrase", "i": 60}
+{"w": "on board", "pg": 317, "pos": "", "cn": "在船（火车;飞机;汽车）上", "x": 0, "ph": [], "kind": "phrase", "i": 61}
+{"w": "on purpose", "pg": 317, "pos": "", "cn": "并非偶然地;故意地;特地", "x": 0, "ph": [], "kind": "phrase", "i": 62}
+{"w": "on business", "pg": 317, "pos": "", "cn": "出差;因公", "x": 0, "ph": [], "kind": "phrase", "i": 63}
+{"w": "have impact/ effect/ influence on", "pg": 317, "pos": "", "cn": "对某人或事物有影响", "x": 0, "ph": [], "kind": "phrase", "i": 64}
+{"w": "have pity on sb.", "pg": 317, "pos": "", "cn": "同情（某人）;对某人大发慈悲", "x": 0, "ph": [], "kind": "phrase", "i": 65}
+{"w": "focus ... on", "pg": 317, "pos": "", "cn": "集中注意力等在…上", "x": 0, "ph": [], "kind": "phrase", "i": 66}
+{"w": "fix ... on", "pg": 317, "pos": "", "cn": "集中注意力等在…上", "x": 0, "ph": [], "kind": "phrase", "i": 67}
+{"w": "concentrate on", "pg": 317, "pos": "", "cn": "集中注意力在…上", "x": 0, "ph": [], "kind": "phrase", "i": 68}
+{"w": "put/ lay emphasis on", "pg": 317, "pos": "", "cn": "强调;把重点放在", "x": 0, "ph": [], "kind": "phrase", "i": 69}
+{"w": "comment on", "pg": 317, "pos": "", "cn": "就…发表看法（评论）;评说;评论", "x": 0, "ph": [], "kind": "phrase", "i": 70}
+{"w": "look back (up) on", "pg": 317, "pos": "", "cn": "回溯;回忆", "x": 0, "ph": [], "kind": "phrase", "i": 71}
+{"w": "work on", "pg": 317, "pos": "", "cn": "从事于…;继续工作;致力于", "x": 0, "ph": [], "kind": "phrase", "i": 72}
+{"w": "advise sb. on sth. = give sb. advice on", "pg": 317, "pos": "", "cn": "就某事向某人提出建议", "x": 0, "ph": [], "kind": "phrase", "i": 73}
+{"w": "attend on", "pg": 317, "pos": "", "cn": "照顾;服侍;陪伴", "x": 0, "ph": [], "kind": "phrase", "i": 74}
+{"w": "depend/ rely/ calculate/ count on", "pg": 317, "pos": "", "cn": "依赖;依靠;期望;指望", "x": 0, "ph": [], "kind": "phrase", "i": 75}
+{"w": "call on", "pg": 318, "pos": "", "cn": "拜访（某人）;叫;号召;要求", "x": 0, "ph": [], "kind": "phrase", "i": 1}
+{"w": "blame sth. on sb.", "pg": 318, "pos": "", "cn": "因某事责怪某人;把某事归咎于某人", "x": 0, "ph": [], "kind": "phrase", "i": 2}
+{"w": "force/ impose sth. on sb.", "pg": 318, "pos": "", "cn": "强迫某人接受某人的（想法等）", "x": 0, "ph": [], "kind": "phrase", "i": 3}
+{"w": "base sth. on", "pg": 318, "pos": "", "cn": "把某事建立在…基础上", "x": 0, "ph": [], "kind": "phrase", "i": 4}
+{"w": "leave a good impression on sb.", "pg": 318, "pos": "", "cn": "给某人留下一个好的印象", "x": 0, "ph": [], "kind": "phrase", "i": 5}
+{"w": "play a trick on sb.", "pg": 318, "pos": "", "cn": "捉弄某人", "x": 0, "ph": [], "kind": "phrase", "i": 6}
+{"w": "insist on (doing) sth.", "pg": 318, "pos": "", "cn": "坚持;坚决要求;督促;强调", "x": 0, "ph": [], "kind": "phrase", "i": 7}
+{"w": "keep a close watch on", "pg": 318, "pos": "", "cn": "密切注意;关注", "x": 0, "ph": [], "kind": "phrase", "i": 8}
+{"w": "be a drain on sth.", "pg": 318, "pos": "", "cn": "消耗", "x": 0, "ph": [], "kind": "phrase", "i": 9}
+{"w": "be keen on sth.", "pg": 318, "pos": "", "cn": "喜爱;热衷于", "x": 0, "ph": [], "kind": "phrase", "i": 10}
+{"w": "operate on sb.", "pg": 318, "pos": "", "cn": "给…做手术;产生作用", "x": 0, "ph": [], "kind": "phrase", "i": 11}
+{"w": "on one's own", "pg": 318, "pos": "", "cn": "靠自己", "x": 0, "ph": [], "kind": "phrase", "i": 12}
+{"w": "wait on sb. = serve sb.", "pg": 318, "pos": "", "cn": "招待（顾客）", "x": 0, "ph": [], "kind": "phrase", "i": 13}
+{"w": "on behalf of", "pg": 318, "pos": "", "cn": "为了…的利益;代表…", "x": 0, "ph": [], "kind": "phrase", "i": 14}
+{"w": "out of control", "pg": 318, "pos": "", "cn": "失去控制;失控;不受控制", "x": 0, "ph": [], "kind": "phrase", "i": 15}
+{"w": "out of question", "pg": 318, "pos": "", "cn": "毫无疑问", "x": 0, "ph": [], "kind": "phrase", "i": 16}
+{"w": "out of the question", "pg": 318, "pos": "", "cn": "不值得讨论的;不可能的", "x": 0, "ph": [], "kind": "phrase", "i": 17}
+{"w": "out of fashion", "pg": 318, "pos": "", "cn": "不流行了;过时", "x": 0, "ph": [], "kind": "phrase", "i": 18}
+{"w": "out of date", "pg": 318, "pos": "", "cn": "过时的;陈旧的", "x": 0, "ph": [], "kind": "phrase", "i": 19}
+{"w": "out of order", "pg": 318, "pos": "", "cn": "故障;出了毛病;坏了", "x": 0, "ph": [], "kind": "phrase", "i": 20}
+{"w": "out of work/ employment", "pg": 318, "pos": "", "cn": "失业了", "x": 0, "ph": [], "kind": "phrase", "i": 21}
+{"w": "out of a job", "pg": 318, "pos": "", "cn": "失业了", "x": 0, "ph": [], "kind": "phrase", "i": 22}
+{"w": "out of tune (with sth.)", "pg": 318, "pos": "", "cn": "走调;（与…）不协调;走调儿", "x": 0, "ph": [], "kind": "phrase", "i": 23}
+{"w": "out of breath", "pg": 318, "pos": "", "cn": "上气不接下气", "x": 0, "ph": [], "kind": "phrase", "i": 24}
+{"w": "out of pity/ kindness/ habit/ gratitude/ envy", "pg": 318, "pos": "", "cn": "出于同情 / 善意 / 习惯 / 感激 / 忌妒", "x": 0, "ph": [], "kind": "phrase", "i": 25}
+{"w": "one out of (every) ten", "pg": 318, "pos": "", "cn": "（每）十个中有一个", "x": 0, "ph": [], "kind": "phrase", "i": 26}
+{"w": "see sb. to some place", "pg": 318, "pos": "", "cn": "送行某人至", "x": 0, "ph": [], "kind": "phrase", "i": 27}
+{"w": "see to", "pg": 318, "pos": "", "cn": "注意;负责;照料", "x": 0, "ph": [], "kind": "phrase", "i": 28}
+{"w": "add to", "pg": 318, "pos": "", "cn": "增加;加强", "x": 0, "ph": [], "kind": "phrase", "i": 29}
+{"w": "add ... to ...", "pg": 318, "pos": "", "cn": "加…到…", "x": 0, "ph": [], "kind": "phrase", "i": 30}
+{"w": "add up to", "pg": 318, "pos": "", "cn": "共计;意味着;总起来说", "x": 0, "ph": [], "kind": "phrase", "i": 31}
+{"w": "amount to", "pg": 318, "pos": "", "cn": "共计;意味着;总起来说", "x": 0, "ph": [], "kind": "phrase", "i": 32}
+{"w": "agree to", "pg": 318, "pos": "", "cn": "同意;赞成;同意照办", "x": 0, "ph": [], "kind": "phrase", "i": 33}
+{"w": "appeal to", "pg": 318, "pos": "", "cn": "向…投诉;向…呼吁;对…有吸引力", "x": 0, "ph": [], "kind": "phrase", "i": 34}
+{"w": "attend to", "pg": 318, "pos": "", "cn": "处理;注意;听取", "x": 0, "ph": [], "kind": "phrase", "i": 35}
+{"w": "belong to sb.", "pg": 318, "pos": "", "cn": "属于某人所有", "x": 0, "ph": [], "kind": "phrase", "i": 36}
+{"w": "have access to", "pg": 318, "pos": "", "cn": "接近;可以利用", "x": 0, "ph": [], "kind": "phrase", "i": 37}
+{"w": "give way (to ...)", "pg": 318, "pos": "", "cn": "让路（于）;让步（于）;屈服（于）", "x": 0, "ph": [], "kind": "phrase", "i": 38}
+{"w": "adapt to", "pg": 318, "pos": "", "cn": "适应", "x": 0, "ph": [], "kind": "phrase", "i": 39}
+{"w": "apply (...) to", "pg": 318, "pos": "", "cn": "适用于;运用;涂抹", "x": 0, "ph": [], "kind": "phrase", "i": 40}
+{"w": "lead (...) to", "pg": 318, "pos": "", "cn": "把…带到;领到;（道路）通向;导致", "x": 0, "ph": [], "kind": "phrase", "i": 41}
+{"w": "live up to", "pg": 318, "pos": "", "cn": "不辜负;依照…行事", "x": 0, "ph": [], "kind": "phrase", "i": 42}
+{"w": "fall victim to", "pg": 318, "pos": "", "cn": "成为…的牺牲品", "x": 0, "ph": [], "kind": "phrase", "i": 43}
+{"w": "be a slave to", "pg": 318, "pos": "", "cn": "成为…的奴隶;受…控制", "x": 0, "ph": [], "kind": "phrase", "i": 44}
+{"w": "treat sb. to sth.", "pg": 318, "pos": "", "cn": "以…招待某人;请某人吃", "x": 0, "ph": [], "kind": "phrase", "i": 45}
+{"w": "up to", "pg": 318, "pos": "", "cn": "多达;直到;干（某事）", "x": 0, "ph": [], "kind": "phrase", "i": 46}
+{"w": "be up to sb.", "pg": 318, "pos": "", "cn": "由某人负责;由某人决定", "x": 0, "ph": [], "kind": "phrase", "i": 47}
+{"w": "due to/ owing to/ thanks to", "pg": 318, "pos": "", "cn": "幸亏;多亏;由于", "x": 0, "ph": [], "kind": "phrase", "i": 48}
+{"w": "be awake to", "pg": 318, "pos": "", "cn": "认（意）识到;对…警觉", "x": 0, "ph": [], "kind": "phrase", "i": 49}
+{"w": "be available to sb.", "pg": 318, "pos": "", "cn": "可被…利用或得到的", "x": 0, "ph": [], "kind": "phrase", "i": 50}
+{"w": "be accessible to sb.", "pg": 318, "pos": "", "cn": "容易接近的;容易进入的", "x": 0, "ph": [], "kind": "phrase", "i": 51}
+{"w": "be addicted to", "pg": 318, "pos": "", "cn": "沉迷于;有瘾;醉;嗜", "x": 0, "ph": [], "kind": "phrase", "i": 52}
+{"w": "be irrelevant to", "pg": 318, "pos": "", "cn": "与…不相干;不切题", "x": 0, "ph": [], "kind": "phrase", "i": 53}
+{"w": "be junior to", "pg": 318, "pos": "", "cn": "比…资历浅;比…年轻", "x": 0, "ph": [], "kind": "phrase", "i": 54}
+{"w": "be superior to", "pg": 318, "pos": "", "cn": "优于;比…优越;比…高级;比…更好", "x": 0, "ph": [], "kind": "phrase", "i": 55}
+{"w": "be resistant to", "pg": 318, "pos": "", "cn": "对…有抵抗力的;对…耐药的", "x": 0, "ph": [], "kind": "phrase", "i": 56}
+{"w": "be vital to", "pg": 318, "pos": "", "cn": "对…至关重要的;生死攸关的", "x": 0, "ph": [], "kind": "phrase", "i": 57}
+{"w": "be native to", "pg": 318, "pos": "", "cn": "原产于", "x": 0, "ph": [], "kind": "phrase", "i": 58}
+{"w": "be peculiar to", "pg": 318, "pos": "", "cn": "为…所独有的", "x": 0, "ph": [], "kind": "phrase", "i": 59}
+{"w": "be visible to", "pg": 318, "pos": "", "cn": "看得见", "x": 0, "ph": [], "kind": "phrase", "i": 60}
+{"w": "be parallel to", "pg": 318, "pos": "", "cn": "与…平行;与…类似", "x": 0, "ph": [], "kind": "phrase", "i": 61}
+{"w": "be open to", "pg": 318, "pos": "", "cn": "对…开放", "x": 0, "ph": [], "kind": "phrase", "i": 62}
+{"w": "be reduced to", "pg": 318, "pos": "", "cn": "沦为;陷入…境地", "x": 0, "ph": [], "kind": "phrase", "i": 63}
+{"w": "be limited to", "pg": 318, "pos": "", "cn": "被限制在…内;限于", "x": 0, "ph": [], "kind": "phrase", "i": 64}
+{"w": "be married to", "pg": 318, "pos": "", "cn": "与…结婚", "x": 0, "ph": [], "kind": "phrase", "i": 65}
+{"w": "be engaged to", "pg": 318, "pos": "", "cn": "与…订婚", "x": 0, "ph": [], "kind": "phrase", "i": 66}
+{"w": "be opposed to", "pg": 318, "pos": "", "cn": "反对…;与…背道而驰", "x": 0, "ph": [], "kind": "phrase", "i": 67}
+{"w": "convey ... to", "pg": 318, "pos": "", "cn": "将…运往 / 送往（某地）;把…传达给（某人）", "x": 0, "ph": [], "kind": "phrase", "i": 68}
+{"w": "communicate ... to", "pg": 318, "pos": "", "cn": "将（消息等）通知给（某人）", "x": 0, "ph": [], "kind": "phrase", "i": 69}
+{"w": "transfer to", "pg": 318, "pos": "", "cn": "调往;将…由一处转移到另一处;移动到;转学到…", "x": 0, "ph": [], "kind": "phrase", "i": 70}
+{"w": "key/ answer/ approach/ solution/ path/ shortcut/ way to", "pg": 319, "pos": "", "cn": "解决…的办法;通向…的道路等", "x": 0, "ph": [], "kind": "phrase", "i": 1}
+{"w": "monument to", "pg": 319, "pos": "", "cn": "某人的纪念碑", "x": 0, "ph": [], "kind": "phrase", "i": 2}
+{"w": "memorial to", "pg": 319, "pos": "", "cn": "某人的纪念碑;纪念馆", "x": 0, "ph": [], "kind": "phrase", "i": 3}
+{"w": "admission to", "pg": 319, "pos": "", "cn": "许可;准许;允许进入", "x": 0, "ph": [], "kind": "phrase", "i": 4}
+{"w": "attitude to", "pg": 319, "pos": "", "cn": "对…的态度", "x": 0, "ph": [], "kind": "phrase", "i": 5}
+{"w": "barrier/ obstacle to", "pg": 319, "pos": "", "cn": "对…所构成的障碍", "x": 0, "ph": [], "kind": "phrase", "i": 6}
+{"w": "to one's surprise/ astonishment/ relief/ joy", "pg": 319, "pos": "", "cn": "使某人吃惊 / 惊讶 / 感到宽慰 / 高兴的是", "x": 0, "ph": [], "kind": "phrase", "i": 7}
+{"w": "under repair", "pg": 319, "pos": "", "cn": "正在修理中", "x": 0, "ph": [], "kind": "phrase", "i": 8}
+{"w": "under consideration", "pg": 319, "pos": "", "cn": "在考虑中", "x": 0, "ph": [], "kind": "phrase", "i": 9}
+{"w": "under construction", "pg": 319, "pos": "", "cn": "（正在）修建中", "x": 0, "ph": [], "kind": "phrase", "i": 10}
+{"w": "under way", "pg": 319, "pos": "", "cn": "在进行", "x": 0, "ph": [], "kind": "phrase", "i": 11}
+{"w": "under discussion", "pg": 319, "pos": "", "cn": "在讨论中", "x": 0, "ph": [], "kind": "phrase", "i": 12}
+{"w": "under attack", "pg": 319, "pos": "", "cn": "受到攻击", "x": 0, "ph": [], "kind": "phrase", "i": 13}
+{"w": "under ... conditions", "pg": 319, "pos": "", "cn": "在…的条件下", "x": 0, "ph": [], "kind": "phrase", "i": 14}
+{"w": "under the leadership of sb.", "pg": 319, "pos": "", "cn": "在某人的领导下", "x": 0, "ph": [], "kind": "phrase", "i": 15}
+{"w": "under the guidance of sb.", "pg": 319, "pos": "", "cn": "在某人的领导下", "x": 0, "ph": [], "kind": "phrase", "i": 16}
+{"w": "under/ in ... circumstances", "pg": 319, "pos": "", "cn": "在…情况下", "x": 0, "ph": [], "kind": "phrase", "i": 17}
+{"w": "come up with sth.", "pg": 319, "pos": "", "cn": "提出;想出", "x": 0, "ph": [], "kind": "phrase", "i": 18}
+{"w": "put up with", "pg": 319, "pos": "", "cn": "忍受;容忍;容受;忍得住", "x": 0, "ph": [], "kind": "phrase", "i": 19}
+{"w": "have something to do with", "pg": 319, "pos": "", "cn": "与…有关系", "x": 0, "ph": [], "kind": "phrase", "i": 20}
+{"w": "be associated/ connected with", "pg": 319, "pos": "", "cn": "和…联系在一起;与…有关", "x": 0, "ph": [], "kind": "phrase", "i": 21}
+{"w": "link with", "pg": 319, "pos": "", "cn": "将…与…连接 / 联系在一起;与…有关;与…相连接", "x": 0, "ph": [], "kind": "phrase", "i": 22}
+{"w": "deal/ cope with", "pg": 319, "pos": "", "cn": "处理;应付;对待", "x": 0, "ph": [], "kind": "phrase", "i": 23}
+{"w": "do (something) with", "pg": 319, "pos": "", "cn": "处理;应付;对待", "x": 0, "ph": [], "kind": "phrase", "i": 24}
+{"w": "go with", "pg": 319, "pos": "", "cn": "相伴;跟…相配", "x": 0, "ph": [], "kind": "phrase", "i": 25}
+{"w": "go ahead/ go on/ continue with sth.", "pg": 319, "pos": "", "cn": "继续进行", "x": 0, "ph": [], "kind": "phrase", "i": 26}
+{"w": "start/ begin with", "pg": 319, "pos": "", "cn": "以…开始", "x": 0, "ph": [], "kind": "phrase", "i": 27}
+{"w": "be patient/ angry with sb.", "pg": 319, "pos": "", "cn": "对…有耐心 / 生气", "x": 0, "ph": [], "kind": "phrase", "i": 28}
+{"w": "agree with sb.", "pg": 319, "pos": "", "cn": "同意某人（的意见）;适合某人;与…一致;符合", "x": 0, "ph": [], "kind": "phrase", "i": 29}
+{"w": "be popular with sb.", "pg": 319, "pos": "", "cn": "受…欢迎;有好评", "x": 0, "ph": [], "kind": "phrase", "i": 30}
+{"w": "be fed up with", "pg": 319, "pos": "", "cn": "对…感到厌烦;厌倦", "x": 0, "ph": [], "kind": "phrase", "i": 31}
+{"w": "be equipped/ provided/ supplied/ furnished with sth.", "pg": 319, "pos": "", "cn": "配备有…;装有…;装备有", "x": 0, "ph": [], "kind": "phrase", "i": 32}
+{"w": "be loaded with", "pg": 319, "pos": "", "cn": "装载着", "x": 0, "ph": [], "kind": "phrase", "i": 33}
+{"w": "be coupled with", "pg": 319, "pos": "", "cn": "与…结合;与…连接;与…配合", "x": 0, "ph": [], "kind": "phrase", "i": 34}
+{"w": "be paired with", "pg": 319, "pos": "", "cn": "与…配对;与…搭配", "x": 0, "ph": [], "kind": "phrase", "i": 35}
+{"w": "be fascinated with", "pg": 319, "pos": "", "cn": "被迷住了", "x": 0, "ph": [], "kind": "phrase", "i": 36}
+{"w": "be crowded/ packed with", "pg": 319, "pos": "", "cn": "拥塞;挤满;充满", "x": 0, "ph": [], "kind": "phrase", "i": 37}
+{"w": "be marked with", "pg": 319, "pos": "", "cn": "被标上;标明有;标记有", "x": 0, "ph": [], "kind": "phrase", "i": 38}
+{"w": "keep pace with", "pg": 319, "pos": "", "cn": "并驾齐驱;赶上;跟上", "x": 0, "ph": [], "kind": "phrase", "i": 39}
+{"w": "threaten sb. with", "pg": 319, "pos": "", "cn": "（用某种方式或手段）威胁某人", "x": 0, "ph": [], "kind": "phrase", "i": 40}
+{"w": "in comparison with", "pg": 319, "pos": "", "cn": "与…比较起来", "x": 0, "ph": [], "kind": "phrase", "i": 41}
+{"w": "in conversation with", "pg": 319, "pos": "", "cn": "（在）和…谈话", "x": 0, "ph": [], "kind": "phrase", "i": 42}
+{"w": "in touch with", "pg": 319, "pos": "", "cn": "与…保持着联络;与…有联系", "x": 0, "ph": [], "kind": "phrase", "i": 43}
+{"w": "in contact with", "pg": 319, "pos": "", "cn": "与…保持着接触;与…有联系", "x": 0, "ph": [], "kind": "phrase", "i": 44}
+{"w": "in close relationship with", "pg": 319, "pos": "", "cn": "与…有密切联系", "x": 0, "ph": [], "kind": "phrase", "i": 45}
+{"w": "in harmony (with ...)", "pg": 319, "pos": "", "cn": "和谐相处;与…协调;与…一致", "x": 0, "ph": [], "kind": "phrase", "i": 46}
+{"w": "have sth. in common (with ...)", "pg": 319, "pos": "", "cn": "（与…）有共同之处", "x": 0, "ph": [], "kind": "phrase", "i": 47}
+{"w": "in accordance with", "pg": 319, "pos": "", "cn": "与…一致;依照;秉承", "x": 0, "ph": [], "kind": "phrase", "i": 48}
+{"w": "in line with", "pg": 319, "pos": "", "cn": "符合;与…一致", "x": 0, "ph": [], "kind": "phrase", "i": 49}
+{"w": "in agreement with", "pg": 319, "pos": "", "cn": "符合…;照…;同意;（和…）一致", "x": 0, "ph": [], "kind": "phrase", "i": 50}
+{"w": "with gratitude/ pain/ delight/ care", "pg": 319, "pos": "", "cn": "感激地 / 痛苦地 / 欣然地 / 小心地", "x": 0, "ph": [], "kind": "phrase", "i": 51}
+{"w": "with ease/ vigor/ difficulty", "pg": 319, "pos": "", "cn": "熟练地;不费力地 / 朝气蓬勃地 / 费力地;困难地", "x": 0, "ph": [], "kind": "phrase", "i": 52}
+{"w": "with one's permission", "pg": 319, "pos": "", "cn": "得到某人的许可", "x": 0, "ph": [], "kind": "phrase", "i": 53}
+{"w": "shiver/ tremble/ shake with", "pg": 319, "pos": "", "cn": "由于…而发抖;战栗", "x": 0, "ph": [], "kind": "phrase", "i": 54}
+{"w": "turn red/ flush/ blush with (anger)", "pg": 319, "pos": "", "cn": "由于（生气等）脸红 / 发亮 / 发热", "x": 0, "ph": [], "kind": "phrase", "i": 55}
+{"w": "be pale with (anger/ cold)", "pg": 319, "pos": "", "cn": "由于（生气 / 寒冷等）脸色变得苍白;失色", "x": 0, "ph": [], "kind": "phrase", "i": 56}
+{"w": "be wild with (joy)", "pg": 319, "pos": "", "cn": "因（喜悦等）发狂;狂喜;欣喜若狂", "x": 0, "ph": [], "kind": "phrase", "i": 57}
+{"w": "it is/ has been three years since he smoked.", "pg": 320, "pos": "", "cn": "见 before, since", "x": 0, "ph": [], "kind": "sentence", "i": 1}
+{"w": "it/ this is the first time he has come.", "pg": 320, "pos": "", "cn": "注意 time 后面从句中用完成时", "x": 0, "ph": [], "kind": "sentence", "i": 2}
+{"w": "it is a pity/ is essential/ is said/ takes ... for/ of sb. to do sth. 或 that ...", "pg": 320, "pos": "", "cn": "见 possible", "x": 0, "ph": [], "kind": "sentence", "i": 3}
+{"w": "the more ... the more ...", "pg": 320, "pos": "", "cn": "见 more", "x": 0, "ph": [], "kind": "sentence", "i": 4}
+{"w": "there's no denying/ telling/ knowing that ...", "pg": 320, "pos": "", "cn": "见 know, deny", "x": 0, "ph": [], "kind": "sentence", "i": 5}
+{"w": "it is/ was + 被强调的部分（通常为主语;宾语或状语）+ that/ who ...", "pg": 320, "pos": "", "cn": "见 that", "x": 0, "ph": [], "kind": "sentence", "i": 6}
+{"w": "not until ... did he ...", "pg": 320, "pos": "", "cn": "见 until", "x": 0, "ph": [], "kind": "sentence", "i": 7}
+{"w": "child as he is, ...", "pg": 320, "pos": "", "cn": "见 as", "x": 0, "ph": [], "kind": "sentence", "i": 8}
+{"w": "hardly/ scarcely had sb. done sth. when ...", "pg": 320, "pos": "", "cn": "见 scarcely, hardly", "x": 0, "ph": [], "kind": "sentence", "i": 9}
+{"w": "no sooner ... than ...", "pg": 320, "pos": "", "cn": "见 soon", "x": 0, "ph": [], "kind": "sentence", "i": 10}
+{"w": "be about to do/ be doing/ had just done ... when ...", "pg": 320, "pos": "", "cn": "见 when", "x": 0, "ph": [], "kind": "sentence", "i": 11}
+{"w": "it was (not) long before ...", "pg": 320, "pos": "", "cn": "见 before", "x": 0, "ph": [], "kind": "sentence", "i": 12}
+{"w": "it is (high) time that ...", "pg": 320, "pos": "", "cn": "见 time", "x": 0, "ph": [], "kind": "sentence", "i": 13}
+{"w": "there was a time when ...", "pg": 320, "pos": "", "cn": "过去曾…（见 there）", "x": 0, "ph": [], "kind": "sentence", "i": 14}
+{"w": "there seems/ appears/ happens/ is said/ used/ is sure to be ...", "pg": 320, "pos": "", "cn": "好像 / 碰巧 / 据说 / 以前 / 一定有…（见 there）", "x": 0, "ph": [], "kind": "sentence", "i": 15}
+{"w": "so little did they know about philosophy that ...", "pg": 320, "pos": "", "cn": "见 so;Such (...) + 部分倒装结构 + that ...（见 such）", "x": 0, "ph": [], "kind": "sentence", "i": 16}
+{"w": "there is no doubt that ...", "pg": 320, "pos": "", "cn": "见 doubt", "x": 0, "ph": [], "kind": "sentence", "i": 17}
+{"w": "when it comes to (doing) sth., ...", "pg": 320, "pos": "", "cn": "见 come", "x": 0, "ph": [], "kind": "sentence", "i": 18}
+{"w": "cannot/ can never ... too ...", "pg": 320, "pos": "", "cn": "见 can", "x": 0, "ph": [], "kind": "sentence", "i": 19}
+{"w": "i don't think/ suppose that ...", "pg": 320, "pos": "", "cn": "否定前移现象", "x": 0, "ph": [], "kind": "sentence", "i": 20}
+{"w": "where do you think/ suppose he could have gone?", "pg": 320, "pos": "", "cn": "注意这里的 he could have gone 用的是陈述句语序;且前面没有 that 等连接词（见 think, suppose）", "x": 0, "ph": [], "kind": "sentence", "i": 21}
+{"w": "not only + 部分倒装结构 + but also + 句子", "pg": 320, "pos": "", "cn": "（不用倒装结构）（见 since）;Neither + 部分倒装结构;nor + 部分倒装结构（见 neither）", "x": 0, "ph": [], "kind": "sentence", "i": 22}
+{"w": "hurry up or you will be late.", "pg": 320, "pos": "", "cn": "祈使句（表示条件）+ and + 句子（表示结果）;名词短语（表示条件）+ and + 句子（表示结果）（见 and）", "x": 0, "ph": [], "kind": "sentence", "i": 23}
+{"w": "twice/ ... times + as ... as ...", "pg": 320, "pos": "", "cn": "twice/ ... times + 比较级 + than ...;twice/ ... times + that of ...;twice/ ... times + the si", "x": 0, "ph": [], "kind": "sentence", "i": 24}
+{"w": "what if ...", "pg": 320, "pos": "", "cn": "见 what", "x": 0, "ph": [], "kind": "sentence", "i": 25}
+{"w": "be only/ all/ but too ... to do sth.", "pg": 320, "pos": "", "cn": "见 too", "x": 0, "ph": [], "kind": "sentence", "i": 26}
+{"w": "would rather do sth. than do sth.", "pg": 320, "pos": "", "cn": "见 rather", "x": 0, "ph": [], "kind": "sentence", "i": 27}
+{"w": "here comes the bus.", "pg": 320, "pos": "", "cn": "（全倒装 = The bus is coming.）（见 since）;Away went the crowd.;Under the tree sat a boy of about", "x": 0, "ph": [], "kind": "sentence", "i": 28}
+{"w": "sb. have/ has/ had no choice but to do sth.", "pg": 320, "pos": "", "cn": "（见 but）;Sb. could do nothing but do sth.", "x": 0, "ph": [], "kind": "sentence", "i": 29}
+{"w": "all/ both aren't good.", "pg": 320, "pos": "", "cn": "部分否定;不可以说 Anybody can't do this.", "x": 0, "ph": [], "kind": "sentence", "i": 30}
+{"w": "i feel it quite obvious that the advantages of the whole thing outweigh its disadvantages.", "pg": 320, "pos": "", "cn": "", "x": 0, "ph": [], "kind": "sentence", "i": 31}
+{"w": "my long cherished hope is ...", "pg": 320, "pos": "", "cn": "我很长以来一直有的一个期望是…", "x": 0, "ph": [], "kind": "sentence", "i": 32}
+{"w": "a proverb goes that ...", "pg": 320, "pos": "", "cn": "It is the same with .../ The same is true of ...", "x": 0, "ph": [], "kind": "sentence", "i": 33}
+{"w": "as is vividly portrayed in the drawing, ...", "pg": 320, "pos": "", "cn": "", "x": 0, "ph": [], "kind": "sentence", "i": 34}
+{"w": "where there is a will, there is a way.", "pg": 320, "pos": "", "cn": "见 where", "x": 0, "ph": [], "kind": "sentence", "i": 35}
+{"w": "one thing is certain that ...", "pg": 321, "pos": "", "cn": "", "x": 0, "ph": [], "kind": "sentence", "i": 1}
+{"w": "it must be kept in mind that ...", "pg": 321, "pos": "", "cn": "", "x": 0, "ph": [], "kind": "sentence", "i": 2}
+{"w": "as the saying goes, ...", "pg": 321, "pos": "", "cn": "", "x": 0, "ph": [], "kind": "sentence", "i": 3}
+{"w": "how important a thing it is to do sth.!", "pg": 321, "pos": "", "cn": "", "x": 0, "ph": [], "kind": "sentence", "i": 4}
+{"w": "there is absolutely no/ every reason for us to believe/ accept/ reject ...", "pg": 321, "pos": "", "cn": "", "x": 0, "ph": [], "kind": "sentence", "i": 5}
+{"w": "you cannot eat your cake and have it.", "pg": 321, "pos": "", "cn": "鱼与熊掌;不可得兼。", "x": 0, "ph": [], "kind": "sentence", "i": 6}
+{"w": "recently the rise in ... has caused/ aroused public/ worldwide concern.", "pg": 321, "pos": "", "cn": "", "x": 0, "ph": [], "kind": "sentence", "i": 7}
+{"w": "past experience, if not forgotten, is a guide for the future.", "pg": 321, "pos": "", "cn": "", "x": 0, "ph": [], "kind": "sentence", "i": 8}
+{"w": "as a creature, one eats; as a man, one reads.", "pg": 321, "pos": "", "cn": "", "x": 0, "ph": [], "kind": "sentence", "i": 9}
+{"w": "lying/ ... is the last thing that we should do.", "pg": 321, "pos": "", "cn": "", "x": 0, "ph": [], "kind": "sentence", "i": 10}
+{"w": "a is to b what c is to d.", "pg": 321, "pos": "", "cn": "A 对 B 而言正如 C 对 D 一样。（见 since）;Air is to us what water is to fish. 空气之于人如同水之于鱼一样重要。;Reading", "x": 0, "ph": [], "kind": "sentence", "i": 11}
+{"w": "nothing is more important than to do sth.", "pg": 321, "pos": "", "cn": "", "x": 0, "ph": [], "kind": "sentence", "i": 12}
+{"w": "a stitch in time saves nine.", "pg": 321, "pos": "", "cn": "小洞不补;大洞吃苦。", "x": 0, "ph": [], "kind": "sentence", "i": 13}
+{"w": "history repeats itself.", "pg": 321, "pos": "", "cn": "历史往往重演。", "x": 0, "ph": [], "kind": "sentence", "i": 14}
+{"w": "the past decade has witnessed a dramatic development of ...", "pg": 321, "pos": "", "cn": "", "x": 0, "ph": [], "kind": "sentence", "i": 15}
+{"w": "it (never) occurred to him that ...", "pg": 321, "pos": "", "cn": "（见 occur）", "x": 0, "ph": [], "kind": "sentence", "i": 16}
+{"w": "sb. thinks it a pity/ thinks it essential ... for/ of sb. to do sth. 或 that ...", "pg": 321, "pos": "", "cn": "", "x": 0, "ph": [], "kind": "sentence", "i": 17}
+{"w": "sb. hears it said ... for/ of sb. to do sth. 或 that ...", "pg": 321, "pos": "", "cn": "", "x": 0, "ph": [], "kind": "sentence", "i": 18}
+{"w": "be as + adj. + a(n) + n. + as ...", "pg": 321, "pos": "", "cn": "", "x": 0, "ph": [], "kind": "sentence", "i": 19}
+{"w": "more ... than ...", "pg": 321, "pos": "", "cn": "与其说…倒不如说（见 more）;Experience shows that success is due more to diligence and passion than t", "x": 0, "ph": [], "kind": "sentence", "i": 20}
+{"w": "名词定语的语序", "pg": 322, "pos": "", "cn": "限定词 → 一般描绘性形容词 → 大小;长短;高低 → 形状 → 年龄;新旧 → 颜色 → 国籍;地区;出处 → 材料 → 用途;类别 → 名词", "x": 0, "ph": [], "kind": "point", "i": 1}
+{"w": "后接不可数名词", "pg": 322, "pos": "", "cn": "a large amount of, a great deal of, quite a little", "x": 0, "ph": [], "kind": "point", "i": 2}
+{"w": "be of 结构", "pg": 322, "pos": "", "cn": "be of an age/ different colours/ a height/ your age/ good quality;be of help/ value/ servi", "x": 0, "ph": [], "kind": "point", "i": 3}
+{"w": "以下动词不接 to do sth. 形式的宾补", "pg": 322, "pos": "", "cn": "（句意需要时要求用宾语从句表达）;demand, suggest, hope, approve, agree, welcome, bother, ensure, would rat", "x": 0, "ph": [], "kind": "point", "i": 4}
+{"w": "以下动词接 sth./ sb. + as（可接形容词）", "pg": 322, "pos": "", "cn": "accept, refer to, describe, remember, regard, reckon, treat, see, take, think of, look (up", "x": 0, "ph": [], "kind": "point", "i": 5}
+{"w": "以下动词或短语后接 doing sth.", "pg": 322, "pos": "", "cn": "can't help, encourage, permit, allow, forbid, advise, imagine, consider, recommend（也可接 sb.", "x": 0, "ph": [], "kind": "point", "i": 6}
+{"w": "以下动词后常接 + to be doing 或 to have done sth.", "pg": 322, "pos": "", "cn": "seem, pretend, appear, happen to be listening to the radio/ to have been told about it;be ", "x": 0, "ph": [], "kind": "point", "i": 7}
+{"w": "特殊结构或句型", "pg": 322, "pos": "", "cn": "would like to have done/ would have liked to do (meant to have done sth., 及 intend, plan, ", "x": 0, "ph": [], "kind": "point", "i": 8}
+{"w": "以下动词后可接双宾语", "pg": 322, "pos": "", "cn": "afford me shade, assign sb. some homework, award him a prize, cause you a lot of trouble, ", "x": 0, "ph": [], "kind": "point", "i": 9}
+{"w": "以下动词后不可接双宾语;但可接 to sb. that/ why ...", "pg": 322, "pos": "", "cn": "announce/ explain/ murmur/ suggest/ prove/ point out/ report to sb. that/ why ...", "x": 0, "ph": [], "kind": "point", "i": 10}
+{"w": "以下动词接 sb. of sth. 或有时接 sb. that ...", "pg": 322, "pos": "", "cn": "accuse, cure, ease (him of his pain), relieve, rob, inform, remind, warn, assure, convince", "x": 0, "ph": [], "kind": "point", "i": 11}
+{"w": "以下动词后常接 sth. of sb.", "pg": 322, "pos": "", "cn": "demand, expect, require, request, think, ask (a question of him), make (a fool of him)", "x": 0, "ph": [], "kind": "point", "i": 12}

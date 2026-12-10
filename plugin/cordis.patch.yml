@@ -1,0 +1,7 @@
+# 大学英语学习工作台 —— bundle patch
+#
+# 同一个包提供 Host 半片（本机数据与 english-coach 批改）和浏览器半片（package.json 的 dsh.client）：
+# Host 行注册 /english-workbench/* 本机接口，Client 行在左侧栏加一个入口并把工作台注册到 main 槽位。
+- insert:
+    - id: '@dsh-local/view-e93d77d5-ce15-431c-ab0a-2ee629090452:english-workbench'
+      name: '@dsh-local/view-e93d77d5-ce15-431c-ab0a-2ee629090452'
