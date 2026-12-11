@@ -15,6 +15,7 @@ import {
   accumulateArticle,
   accumulateEssay,
   addAssistantMessage,
+  addEssayUnit,
   addEssayVersion,
   addUnit,
   attachReport,
@@ -380,6 +381,15 @@ check('小助手消息持久化，且积累可按当前版本词组覆盖', () =
   ])
   assert.equal(state.units.some((unit) => unit.text === 'old phrase'), false)
   assert.equal(state.units.some((unit) => unit.text === 'a habit worth building'), true)
+  const picked = addEssayUnit(state, essay.id, report.id, {
+    text: 'a quiet place to think',
+    meaning: '一个可以安静思考的地方',
+    kind: 'phrase',
+  })
+  assert.equal(picked.added, 1)
+  assert.equal(picked.unit.sourceDetail, '六级')
+  const again = addEssayUnit(state, essay.id, report.id, { text: 'a quiet place to think' })
+  assert.equal(again.added, 0)
   clearAssistant(state)
   assert.equal(state.assistant.messages.length, 0)
 })

@@ -170,6 +170,13 @@ window.__ModuleLoader__.load({
         'essay.report.phrases.selected': '已选 {count} 条',
         'essay.report.phrases.select': '选择要积累的词组',
         'essay.report.phrases.refreshFailed': '重新提取失败：{error}',
+        'essay.report.selectHint': '在范文里选中文字，点右侧按钮加入积累。',
+        'essay.report.selectAction': '把选中文字加入好词好句',
+        'essay.report.selectNone': '先在范文中选中一段文字',
+        'essay.report.selectSave': '收入积累',
+        'essay.report.selectKind': '类型',
+        'essay.report.meaningPlaceholder': '中文意思（可选）',
+        'essay.report.selectedText': '已选中',
         'essay.report.close': '关闭',
         'essay.report.created': '{time} · {model}',
         'essay.report.coach': '批改标准：本机 english-coach',
@@ -415,6 +422,13 @@ window.__ModuleLoader__.load({
         'essay.report.phrases.selected': '{count} selected',
         'essay.report.phrases.select': 'Choose phrases to collect',
         'essay.report.phrases.refreshFailed': 'Could not re-extract: {error}',
+        'essay.report.selectHint': 'Select text in the model version, then use the button to collect it.',
+        'essay.report.selectAction': 'Collect selected text',
+        'essay.report.selectNone': 'Select some text in the model version first',
+        'essay.report.selectSave': 'Add to collection',
+        'essay.report.selectKind': 'Type',
+        'essay.report.meaningPlaceholder': 'Meaning in Chinese (optional)',
+        'essay.report.selectedText': 'Selected',
         'essay.report.close': 'Close',
         'essay.report.created': '{time} · {model}',
         'essay.report.coach': 'Rubric: local english-coach',
@@ -1630,6 +1644,10 @@ window.__ModuleLoader__.load({
       const [refreshing, setRefreshing] = useState(false)
       const [phraseError, setPhraseError] = useState('')
       const [phraseVersion, setPhraseVersion] = useState(report.versionId || latestVersion?.id || '')
+      const [selectionDraft, setSelectionDraft] = useState(null)
+      const [selectionError, setSelectionError] = useState('')
+      const [selectionBusy, setSelectionBusy] = useState(false)
+      const improvedRef = useRef(null)
       const [phraseRows, setPhraseRows] = useState(() =>
         (report.phrases ?? []).map((phrase, index) => ({ ...phrase, key: phrase.id || `p-${index}`, selected: true })),
       )
@@ -1677,6 +1695,46 @@ window.__ModuleLoader__.load({
           setError(err instanceof Error ? err.message : String(err))
         } finally {
           setAccumulating(false)
+        }
+      }
+
+      const grabImprovedSelection = () => {
+        const range = readSelection(improvedRef.current)
+        if (!range) {
+          setSelectionError(t('essay.report.selectNone'))
+          return
+        }
+        const text = range.text.trim()
+        if (!text) {
+          setSelectionError(t('essay.report.selectNone'))
+          return
+        }
+        setSelectionError('')
+        setSelectionDraft({
+          text,
+          meaning: '',
+          kind: /[.!?。！？]/u.test(text) || text.split(/\s+/u).length > 5 ? 'sentence' : 'phrase',
+        })
+      }
+
+      const saveImprovedSelection = async () => {
+        if (!selectionDraft) return
+        setSelectionBusy(true)
+        setSelectionError('')
+        try {
+          const payload = await call('/essay/unit', {
+            id: essay.id,
+            reportId: report.id,
+            text: selectionDraft.text,
+            meaning: selectionDraft.meaning,
+            kind: selectionDraft.kind,
+          })
+          say(payload.added > 0 ? t('accumulate.done', { count: payload.added }) : t('accumulate.unchanged'))
+          setSelectionDraft(null)
+        } catch (err) {
+          setSelectionError(err instanceof Error ? err.message : String(err))
+        } finally {
+          setSelectionBusy(false)
         }
       }
       const footer = h(
@@ -1897,9 +1955,66 @@ window.__ModuleLoader__.load({
           report.improved
             ? h(
                 'details',
-                { className: 'ew-report-block' },
+                { className: 'ew-report-block', open: true },
                 h('summary', { className: 'ew-report-h' }, t(isTranslation ? 'essay.report.reference' : 'essay.report.improved')),
-                h('pre', { className: 'ew-improved' }, report.improved),
+                h(
+                  'div',
+                  { className: 'ew-improved-tools' },
+                  h('span', { className: 'ew-hint' }, t('essay.report.selectHint')),
+                  h(
+                    Button,
+                    {
+                      size: 'sm',
+                      onMouseDown: (event) => event.preventDefault(),
+                      onClick: grabImprovedSelection,
+                    },
+                    t('essay.report.selectAction'),
+                  ),
+                ),
+                h('pre', { className: 'ew-improved', ref: improvedRef }, report.improved),
+                selectionError ? h('p', { className: 'ew-alert' }, selectionError) : null,
+                selectionDraft
+                  ? h(
+                      'div',
+                      { className: 'ew-improved-pick' },
+                      h(
+                        'p',
+                        { className: 'ew-improved-quote' },
+                        h('strong', null, `${t('essay.report.selectedText')}：`),
+                        selectionDraft.text,
+                      ),
+                      h(
+                        'div',
+                        { className: 'ew-improved-pick-fields' },
+                        h('input', {
+                          className: 'ew-input',
+                          value: selectionDraft.meaning,
+                          placeholder: t('essay.report.meaningPlaceholder'),
+                          onChange: (event) =>
+                            setSelectionDraft({ ...selectionDraft, meaning: event.target.value }),
+                        }),
+                        h(
+                          'select',
+                          {
+                            className: 'ew-select',
+                            value: selectionDraft.kind,
+                            onChange: (event) =>
+                              setSelectionDraft({ ...selectionDraft, kind: event.target.value }),
+                            'aria-label': t('essay.report.selectKind'),
+                          },
+                          h('option', { value: 'phrase' }, t('phrase.kind.phrase')),
+                          h('option', { value: 'expression' }, t('phrase.kind.expression')),
+                          h('option', { value: 'sentence' }, t('acc.kind.sentence')),
+                        ),
+                        h(Button, { size: 'sm', onClick: () => setSelectionDraft(null) }, t('form.cancel')),
+                        h(
+                          Button,
+                          { size: 'sm', variant: 'primary', onClick: saveImprovedSelection, disabled: selectionBusy },
+                          selectionBusy ? t('common.working') : t('essay.report.selectSave'),
+                        ),
+                      ),
+                    )
+                  : null,
               )
             : null,
         ),
@@ -3386,7 +3501,13 @@ window.__ModuleLoader__.load({
 .ew-error-reason{margin:0;font-size:11.5px;color:var(--dsw-alias-label-secondary);overflow-wrap:anywhere}
 .ew-next-focus{margin:0;font-size:12.5px;padding:8px 11px;border-radius:8px;background:var(--dsw-alias-state-warn-tertiary);color:var(--dsw-alias-label-primary)}
 .ew-mechanics{margin:0;font-size:12px;line-height:1.7;color:var(--dsw-alias-label-secondary);white-space:pre-wrap}
-.ew-improved{margin:0;white-space:pre-wrap;overflow-wrap:anywhere;font-size:12.5px;line-height:1.8;padding:10px;border-radius:8px;background:var(--dsw-alias-bg-layer-2);max-height:320px;overflow:auto}
+.ew-improved{margin:0;white-space:pre-wrap;overflow-wrap:anywhere;font-size:12.5px;line-height:1.8;padding:10px;border-radius:8px;background:var(--dsw-alias-bg-layer-2);max-height:320px;overflow:auto;user-select:text}
+.ew-improved-tools{display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap}
+.ew-improved-pick{display:flex;flex-direction:column;gap:7px;padding:10px;border:1px dashed var(--dsw-alias-brand-primary);border-radius:9px;background:var(--dsw-alias-bg-layer-1)}
+.ew-improved-quote{margin:0;font-size:12px;line-height:1.65;overflow-wrap:anywhere;color:var(--dsw-alias-label-secondary)}
+.ew-improved-quote strong{color:var(--dsw-alias-label-primary)}
+.ew-improved-pick-fields{display:flex;align-items:center;gap:7px;flex-wrap:wrap}
+.ew-improved-pick-fields .ew-input{flex:1;min-width:160px}
 details.ew-report-block>summary{cursor:pointer;list-style:none}
 details.ew-report-block>summary::-webkit-details-marker{display:none}
 details.ew-report-block>summary::before{content:'▸ ';color:var(--dsw-alias-label-tertiary)}

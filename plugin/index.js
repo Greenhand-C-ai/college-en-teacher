@@ -22,6 +22,7 @@ import {
   accumulateArticle,
   accumulateEssay,
   addAssistantMessage,
+  addEssayUnit,
   addEssayVersion,
   addUnit,
   attachReport,
@@ -121,6 +122,7 @@ export function apply(ctx, rawConfig) {
         '/essay/revision': revisionRoute,
         '/essay/grade': gradeRoute,
         '/essay/phrases': phrasesRoute,
+        '/essay/unit': addEssayUnitRoute,
         '/essay/accumulate': accumulateEssayRoute,
         '/assistant/chat': assistantChatRoute,
         '/assistant/clear': assistantClearRoute,
@@ -215,6 +217,18 @@ export function apply(ctx, rawConfig) {
       ),
     )
     return { state: await store.read(), added: result.added }
+  }
+
+  async function addEssayUnitRoute(body) {
+    const result = await store.mutate((state) =>
+      addEssayUnit(
+        state,
+        String(body?.id ?? ''),
+        String(body?.reportId ?? ''),
+        body ?? {},
+      ),
+    )
+    return { state: await store.read(), added: result.added, unit: result.unit }
   }
 
   async function assistantChatRoute(body) {

@@ -567,6 +567,47 @@ export function accumulateEssay(state, essayId, reportId, phraseOverride) {
   return { added: added.length }
 }
 
+/**
+ * 从批改报告的范文里选一段文字，直接收入积累。
+ * 与整篇「收入积累」不同，这里只加用户选中的那一条，但沿用同一套来源标签。
+ */
+export function addEssayUnit(state, essayId, reportId, input) {
+  const essay = state.essays.find((row) => row.id === essayId)
+  if (!essay) throw new Error('找不到这篇作文或翻译')
+  const report = essay.reports.find((row) => row.id === reportId) ?? essay.reports[0]
+  const text = asString(input?.text).trim()
+  if (!text) throw new Error('先在范文中选中一段文字')
+  const kind = essay.kind === 'translation' ? 'translation' : 'writing'
+  const exam = (kind === 'translation' ? TRANSLATION_EXAMS : EXAMS)[essay.exam]
+    ?? (kind === 'translation' ? TRANSLATION_EXAMS : EXAMS).kaoyan
+  const fallback = kind === 'translation' ? firstLine(essay.sourceText) : firstLine(essay.prompt)
+  const sourceName = essay.title.trim() || fallback || `${exam.label}${kind === 'translation' ? '翻译' : '作文'}`
+  const sourceDetail = kind === 'translation' ? `${exam.label}翻译` : exam.label
+  const duplicate = state.units.find(
+    (unit) =>
+      unit.sourceKind === 'essay'
+      && unit.essayId === essay.id
+      && unit.text.trim().toLowerCase() === text.toLowerCase(),
+  )
+  if (duplicate) return { added: 0, unit: duplicate }
+  const unit = normalizeUnit({
+    id: newId('un'),
+    kind: ['phrase', 'expression', 'sentence'].includes(input?.kind) ? input.kind : 'sentence',
+    text,
+    meaning: input?.meaning,
+    sourceKind: 'essay',
+    sourceId: essay.id,
+    sourceName,
+    sourceDetail,
+    date: today(),
+    essayId: essay.id,
+    reportId: report?.id ?? '',
+    createdAt: new Date().toISOString(),
+  })
+  state.units.unshift(unit)
+  return { added: 1, unit }
+}
+
 function firstLine(text) {
   return asString(text).split('\n').map((line) => line.trim()).find(Boolean)?.slice(0, 60) ?? ''
 }
