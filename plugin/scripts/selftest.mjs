@@ -9,8 +9,10 @@ import { mkdtemp, readFile, rm, writeFile } from 'node:fs/promises'
 import { tmpdir } from 'node:os'
 import { dirname, join, resolve } from 'node:path'
 import { fileURLToPath } from 'node:url'
+import { applyTypoCorrections } from '../index.js'
 import { contentStreamToText, docxToText, extractText, pdfToText, readZipEntries } from '../lib/extract.js'
 import { extractJson } from '../lib/grade.js'
+import { findTypoCandidates } from '../lib/typo.js'
 import {
   accumulateArticle,
   accumulateEssay,
@@ -362,6 +364,20 @@ check('批改 JSON：容忍前后说明、内部引号、漏逗号和末尾逗�
   assert.equal(parsed.errors[0].original, 'He said "hello" to me.')
   const fenced = extractJson('```json\n{"score": 8, "errors": []}\n```')
   assert.equal(fenced.score, 8)
+})
+
+check('手滑拼写：只生成候选，确认后按范围修正', () => {
+  const candidates = findTypoCandidates('It us important. Contact us. I have teh book.')
+  const us = candidates.filter((item) => item.original === 'us')
+  assert.equal(us.length, 2)
+  assert.equal(us[0].suggestions.includes('is'), true)
+  assert.equal(candidates.some((item) => item.original === 'teh' && item.suggestions.includes('the')), true)
+  assert.equal(findTypoCandidates('He are happy.').length, 0)
+  const fixed = applyTypoCorrections('It us important. Contact us.', [
+    { original: 'us', correction: 'is', start: 3, end: 5 },
+  ])
+  assert.equal(fixed.text, 'It is important. Contact us.')
+  assert.equal(fixed.applied.length, 1)
 })
 
 check('小助手消息持久化，且积累可按当前版本词组覆盖', () => {

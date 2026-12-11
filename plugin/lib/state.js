@@ -231,6 +231,13 @@ export function normalizeReport(row) {
     nextFocus: asString(row.nextFocus).trim().slice(0, 800),
     improved: asString(row.improved).slice(0, 20000),
     phrases: asArray(row.phrases).map(normalizePhrase).filter(Boolean).slice(0, 12),
+    typoFixes: asArray(row.typoFixes)
+      .filter((item) => isObject(item) && asString(item.original).trim() && asString(item.correction).trim())
+      .map((item) => ({
+        original: asString(item.original).trim().slice(0, 80),
+        correction: asString(item.correction).trim().slice(0, 80),
+      }))
+      .slice(0, 8),
   }
 }
 

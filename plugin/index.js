@@ -10,6 +10,7 @@
  */
 import { assistantReply, suggestPhrases } from './lib/assistant.js'
 import { gradeEssay, loadCoach, resolveRoute } from './lib/grade.js'
+import { detectTypos, findTypoCandidates } from './lib/typo.js'
 import { extractText } from './lib/extract.js'
 import {
   EXAMS,
@@ -120,6 +121,7 @@ export function apply(ctx, rawConfig) {
         '/essay/save': saveEssayRoute,
         '/essay/delete': removeEssayRoute,
         '/essay/revision': revisionRoute,
+        '/essay/precheck': precheckRoute,
         '/essay/grade': gradeRoute,
         '/essay/phrases': phrasesRoute,
         '/essay/unit': addEssayUnitRoute,
@@ -178,7 +180,7 @@ export function apply(ctx, rawConfig) {
     return { state: await store.read(), version }
   }
 
-  async function gradeRoute(body) {
+  async function precheckRoute(body) {
     const essayId = String(body?.id ?? '')
     const snapshotState = await store.read()
     const essay = snapshotState.essays.find((row) => row.id === essayId)
@@ -186,12 +188,52 @@ export function apply(ctx, rawConfig) {
     const versionId = String(body?.versionId ?? '')
     const version = essay.versions.find((row) => row.id === versionId) ?? essay.versions[essay.versions.length - 1]
     if (!version) throw badRequest('这篇作文还没有正文')
+    const candidates = findTypoCandidates(version.text)
+    if (!candidates.length) return { typos: [] }
+    try {
+      const typos = await detectTypos(ctx, {
+        text: version.text,
+        candidates,
+        signal: AbortSignal.timeout(Math.min(gradeTimeoutMs, 60_000)),
+      })
+      return { typos }
+    } catch {
+      // 预检只是锦上添花，模型或解析失败时直接正常批改，不挡流程
+      return { typos: [] }
+    }
+  }
+
+  async function gradeRoute(body) {
+    const essayId = String(body?.id ?? '')
+    let snapshotState = await store.read()
+    let essay = snapshotState.essays.find((row) => row.id === essayId)
+    if (!essay) throw badRequest('找不到这篇作文')
+    const versionId = String(body?.versionId ?? '')
+    let version = essay.versions.find((row) => row.id === versionId) ?? essay.versions[essay.versions.length - 1]
+    if (!version) throw badRequest('这篇作文还没有正文')
+
+    let typoFixes = []
+    const corrections = Array.isArray(body?.corrections) ? body.corrections : []
+    if (corrections.length) {
+      const corrected = applyTypoCorrections(version.text, corrections)
+      if (corrected.text !== version.text) {
+        version = await store.mutate((state) =>
+          addEssayVersion(state, essayId, corrected.text, { label: '拼写确认修正' }),
+        )
+        typoFixes = corrected.applied
+        snapshotState = await store.read()
+        essay = snapshotState.essays.find((row) => row.id === essayId)
+      }
+    }
+
     const signal = AbortSignal.timeout(gradeTimeoutMs)
     const { report } = await gradeEssay(ctx, { essay, version, signal })
-    const saved = await store.mutate((state) => attachReport(state, essayId, report))
+    const saved = await store.mutate((state) =>
+      attachReport(state, essayId, typoFixes.length ? { ...report, typoFixes } : report),
+    )
     const state = await store.read()
     const nextEssay = state.essays.find((row) => row.id === essayId)
-    return { state, report: saved, essay: nextEssay, counts: severityCounts(saved) }
+    return { state, report: saved, essay: nextEssay, counts: severityCounts(saved), versionId: version.id }
   }
 
   async function phrasesRoute(body) {
@@ -291,6 +333,38 @@ export function apply(ctx, rawConfig) {
 }
 
 /* -------------------------------- 工具函数 -------------------------------- */
+
+/** 按用户确认的拼写修正生成批改副本；不重叠、不越界，找不到原文就跳过。 */
+export function applyTypoCorrections(text, corrections) {
+  const source = String(text ?? '')
+  const replacements = []
+  for (const correction of Array.isArray(corrections) ? corrections : []) {
+    const original = String(correction?.original ?? '')
+    const replacement = String(correction?.correction ?? '')
+    if (!original || !replacement || original === replacement) continue
+    let start = Number(correction?.start)
+    let end = Number(correction?.end)
+    if (!Number.isInteger(start) || !Number.isInteger(end) || start < 0 || end > source.length || source.slice(start, end) !== original) {
+      start = source.indexOf(original)
+      end = start + original.length
+    }
+    if (start < 0 || source.slice(start, end) !== original) continue
+    replacements.push({ start, end, original, correction: replacement })
+  }
+  replacements.sort((left, right) => left.start - right.start)
+  const applied = []
+  let cursor = 0
+  let result = ''
+  for (const item of replacements) {
+    if (item.start < cursor) continue
+    result += source.slice(cursor, item.start)
+    result += item.correction
+    cursor = item.end
+    applied.push({ original: item.original, correction: item.correction })
+  }
+  result += source.slice(cursor)
+  return { text: result, applied }
+}
 
 function badRequest(message) {
   return Object.assign(new Error(message), { status: 400 })

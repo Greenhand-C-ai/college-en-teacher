@@ -103,7 +103,7 @@ for (const [id, file] of [['zh', 'locale/zh.json'], ['en', 'locale/en.json']]) {
 
 /* ------------------------------ 运行时文件 --------------------------------- */
 
-const jsFiles = ['index.js', 'client.js', 'lib/store.js', 'lib/state.js', 'lib/extract.js', 'lib/grade.js', 'lib/assistant.js', 'scripts/build.mjs', 'scripts/selftest.mjs']
+const jsFiles = ['index.js', 'client.js', 'lib/store.js', 'lib/state.js', 'lib/extract.js', 'lib/grade.js', 'lib/assistant.js', 'lib/typo.js', 'scripts/build.mjs', 'scripts/selftest.mjs']
 for (const file of jsFiles) {
   if ((await sizeOf(join(ROOT, file))) < 0) {
     fail(`缺少文件：${file}`)
@@ -117,7 +117,7 @@ for (const file of jsFiles) {
 }
 
 // Host 半片只能依赖 Node 内置模块和包内相对文件，不能悄悄引入第三方依赖
-const hostSources = ['index.js', 'lib/store.js', 'lib/state.js', 'lib/extract.js', 'lib/grade.js', 'lib/assistant.js']
+const hostSources = ['index.js', 'lib/store.js', 'lib/state.js', 'lib/extract.js', 'lib/grade.js', 'lib/assistant.js', 'lib/typo.js']
 for (const file of hostSources) {
   const source = await readText(join(ROOT, file))
   for (const match of source.matchAll(/(?:^|\n)\s*import\s[^'"]*['"]([^'"]+)['"]/g)) {

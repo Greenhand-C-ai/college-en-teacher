@@ -141,6 +141,16 @@ window.__ModuleLoader__.load({
         'essay.deleteConfirm': '删除这篇作文与它的报告？带进积累的条目也会删除。',
         'essay.needPrompt': '先填写作文要求',
         'essay.needText': '先写作文正文',
+        'essay.typo.checking': '检查拼写…',
+        'essay.typo.title': '先确认一下拼写',
+        'essay.typo.intro': '这些词看起来像手滑打错。勾选后会用正确拼写生成新版本再批改；语法问题不会在这里询问。',
+        'essay.typo.original': '原文',
+        'essay.typo.correction': '建议改为',
+        'essay.typo.confirm': '按勾选修正并批改',
+        'essay.typo.skip': '保留原文批改',
+        'essay.typo.selected': '已选 {count} 处',
+        'essay.typo.fixes': '已确认的拼写修正',
+        'essay.typo.checkFailed': '拼写预检失败，已直接批改',
         'essay.versions': '版本',
         'essay.version.n': '第 {n} 版',
         'essay.version.original': '原文',
@@ -393,6 +403,16 @@ window.__ModuleLoader__.load({
         'essay.deleteConfirm': 'Delete this essay and its reports? Collection entries are removed too.',
         'essay.needPrompt': 'Fill in the writing task first',
         'essay.needText': 'Write the essay first',
+        'essay.typo.checking': 'Checking spelling…',
+        'essay.typo.title': 'Confirm a possible typo',
+        'essay.typo.intro': 'These look like slips of the keyboard. Checked items will be corrected in a new version before grading; grammar issues are not asked about here.',
+        'essay.typo.original': 'Original',
+        'essay.typo.correction': 'Suggested',
+        'essay.typo.confirm': 'Correct checked items and grade',
+        'essay.typo.skip': 'Keep original and grade',
+        'essay.typo.selected': '{count} selected',
+        'essay.typo.fixes': 'Confirmed spelling fixes',
+        'essay.typo.checkFailed': 'Spelling pre-check failed; grading the original text.',
         'essay.versions': 'Versions',
         'essay.version.n': 'Version {n}',
         'essay.version.original': 'Original',
@@ -1635,6 +1655,59 @@ window.__ModuleLoader__.load({
       )
     }
 
+    function TypoDialog({ typos, onConfirm, onSkip, onClose }) {
+      const [checked, setChecked] = useState(() => typos.map(() => true))
+      const chosen = typos.filter((_, index) => checked[index])
+      const footer = h(
+        'div',
+        { className: 'ew-row-end' },
+        h('span', { className: 'ew-hint' }, t('essay.typo.selected', { count: chosen.length })),
+        h(Button, { onClick: onSkip }, t('essay.typo.skip')),
+        h(
+          Button,
+          { variant: 'primary', onClick: () => onConfirm(chosen), disabled: !chosen.length },
+          t('essay.typo.confirm'),
+        ),
+      )
+      return h(
+        Dialog,
+        { title: `⚠ ${t('essay.typo.title')}`, onClose, footer, wide: true },
+        h('p', { className: 'ew-hint' }, t('essay.typo.intro')),
+        h(
+          'ul',
+          { className: 'ew-typo-list' },
+          typos.map((typo, index) =>
+            h(
+              'li',
+              { key: `${typo.start}-${typo.original}`, className: 'ew-typo' },
+              h('input', {
+                type: 'checkbox',
+                checked: Boolean(checked[index]),
+                onChange: () =>
+                  setChecked((rows) => rows.map((value, rowIndex) => (rowIndex === index ? !value : value))),
+                'aria-label': typo.original,
+              }),
+              h(
+                'div',
+                { className: 'ew-typo-main' },
+                h(
+                  'p',
+                  { className: 'ew-typo-change' },
+                  h('span', { className: 'ew-typo-bad' }, typo.original),
+                  h('span', { className: 'ew-typo-arrow' }, '→'),
+                  h('span', { className: 'ew-typo-good' }, typo.correction),
+                ),
+                typo.context
+                  ? h('p', { className: 'ew-typo-context' }, typo.context)
+                  : null,
+                typo.reason ? h('p', { className: 'ew-typo-reason' }, typo.reason) : null,
+              ),
+            ),
+          ),
+        ),
+      )
+    }
+
     function ReportDialog({ report, essay, call, say, onClose }) {
       const isTranslation = report.kind === 'translation'
       const latestVersion = essay.versions[essay.versions.length - 1]
@@ -1772,6 +1845,20 @@ window.__ModuleLoader__.load({
               h('span', null, t('essay.report.coach')),
             ),
           ),
+          report.typoFixes?.length
+            ? h(
+                'section',
+                { className: 'ew-report-block' },
+                h('h4', { className: 'ew-report-h' }, t('essay.typo.fixes')),
+                h(
+                  'ul',
+                  { className: 'ew-bullets' },
+                  report.typoFixes.map((item, index) =>
+                    h('li', { key: index }, `${item.original} → ${item.correction}`),
+                  ),
+                ),
+              )
+            : null,
           h('h4', { className: 'ew-report-h' }, t('essay.report.errors')),
           h(SeverityStats, { report }),
           report.dimensions.length
@@ -2066,6 +2153,8 @@ window.__ModuleLoader__.load({
       const [versionIndex, setVersionIndex] = useState(Math.max(0, essay.versions.length - 1))
       const [openReport, setOpenReport] = useState('')
       const [grading, setGrading] = useState(false)
+      const [checking, setChecking] = useState(false)
+      const [typoPrompt, setTypoPrompt] = useState(null)
       const [elapsed, setElapsed] = useState(0)
       const [error, setError] = useState('')
       const [mode, setMode] = useState('read')
@@ -2097,13 +2186,12 @@ window.__ModuleLoader__.load({
         setCompareTo(Math.max(0, essay.versions.length - 1))
       }, [essay.id, essay.versions.length])
 
-      const grade = async () => {
-        if (!version) return
+      const runGrade = async (corrections = []) => {
         setError('')
         setGrading(true)
         chimeRef.current = chimeRef.current ?? createChime()
         try {
-          const payload = await call('/essay/grade', { id: essay.id, versionId: version.id })
+          const payload = await call('/essay/grade', { id: essay.id, versionId: version.id, corrections })
           playChime(chimeRef.current)
           if (payload.report) setOpenReport(payload.report.id)
         } catch (err) {
@@ -2111,6 +2199,24 @@ window.__ModuleLoader__.load({
         } finally {
           setGrading(false)
         }
+      }
+
+      const grade = async () => {
+        if (!version) return
+        setError('')
+        setChecking(true)
+        try {
+          const precheck = await call('/essay/precheck', { id: essay.id, versionId: version.id })
+          if (Array.isArray(precheck.typos) && precheck.typos.length) {
+            setTypoPrompt(precheck.typos)
+            return
+          }
+        } catch {
+          say(t('essay.typo.checkFailed'))
+        } finally {
+          setChecking(false)
+        }
+        await runGrade([])
       }
 
       const saveRevision = async () => {
@@ -2210,12 +2316,14 @@ window.__ModuleLoader__.load({
         { className: 'ew-actions' },
         h(
           Button,
-          { variant: 'primary', onClick: grade, disabled: grading || !version },
-          grading
-            ? t('essay.grading', { seconds: elapsed })
-            : latestReport
-              ? t(isTranslation ? 'essay.translation.regrade' : 'essay.regrade')
-              : t(isTranslation ? 'essay.translation.grade' : 'essay.grade'),
+          { variant: 'primary', onClick: grade, disabled: grading || checking || !version },
+          checking
+            ? t('essay.typo.checking')
+            : grading
+              ? t('essay.grading', { seconds: elapsed })
+              : latestReport
+                ? t(isTranslation ? 'essay.translation.regrade' : 'essay.regrade')
+                : t(isTranslation ? 'essay.translation.grade' : 'essay.grade'),
         ),
         h(
           Button,
@@ -2357,6 +2465,20 @@ window.__ModuleLoader__.load({
         task,
         actions,
         body,
+        typoPrompt
+          ? h(TypoDialog, {
+              typos: typoPrompt,
+              onClose: () => setTypoPrompt(null),
+              onSkip: () => {
+                setTypoPrompt(null)
+                void runGrade([])
+              },
+              onConfirm: (chosen) => {
+                setTypoPrompt(null)
+                void runGrade(chosen)
+              },
+            })
+          : null,
         shownReport
           ? h(ReportDialog, {
               report: shownReport,
@@ -3486,6 +3608,16 @@ window.__ModuleLoader__.load({
 .ew-bar i{display:block;height:100%;border-radius:999px;background:var(--dsw-alias-brand-primary)}
 .ew-dim-comment{margin:0;font-size:11.5px;color:var(--dsw-alias-label-tertiary)}
 .ew-bullets{margin:0;padding-left:18px;font-size:12.5px;display:flex;flex-direction:column;gap:3px}
+.ew-typo-list{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:8px}
+.ew-typo{display:flex;align-items:flex-start;gap:10px;padding:9px 11px;border:1px solid var(--dsw-alias-border-l1);border-radius:9px;background:var(--dsw-alias-bg-layer-1)}
+.ew-typo input{margin-top:3px;accent-color:var(--dsw-alias-brand-primary)}
+.ew-typo-main{flex:1;min-width:0;display:flex;flex-direction:column;gap:3px}
+.ew-typo-change{display:flex;align-items:baseline;gap:7px;margin:0;font-size:13px;flex-wrap:wrap}
+.ew-typo-bad{text-decoration:line-through;text-decoration-color:var(--dsw-alias-state-error-primary);color:var(--dsw-alias-label-secondary)}
+.ew-typo-arrow{color:var(--dsw-alias-label-tertiary)}
+.ew-typo-good{font-weight:700;color:var(--dsw-alias-state-success-primary)}
+.ew-typo-context{margin:0;font-size:11.5px;color:var(--dsw-alias-label-tertiary);overflow-wrap:anywhere}
+.ew-typo-reason{margin:0;font-size:11.5px;color:var(--dsw-alias-label-secondary);overflow-wrap:anywhere}
 .ew-error-list{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:8px}
 .ew-error{padding:9px 11px;border-radius:9px;border:1px solid var(--dsw-alias-border-l1);background:var(--dsw-alias-bg-layer-1);display:flex;flex-direction:column;gap:4px}
 .ew-error.is-major{border-left:3px solid var(--dsw-alias-state-error-primary)}
