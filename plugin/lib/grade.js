@@ -9,6 +9,7 @@
 import { randomUUID } from 'node:crypto'
 import { readFile } from 'node:fs/promises'
 import { join } from 'node:path'
+import { filterSpellingVariantErrors } from './spelling.js'
 import { EXAMS, TRANSLATION_DIRECTIONS, TRANSLATION_EXAMS, normalizeReport } from './state.js'
 
 const RUBRIC_LIMIT = 24_000
@@ -312,7 +313,8 @@ ${rubric ? `<rubric>\n${rubric}\n</rubric>\n\n` : ''}<output>
 - errors 最多 8 条，severity 三档都要如实使用：major（严重，明显扣分）、moderate（中等，影响表达）、minor（轻微，能改就更好）。同一类错误讲一次就够，其余可归为同一类。
 - phrases 给 3~6 条，只挑能直接套用的词块和句型，不要生僻词炫技。
 - improved 只做必要修改，不要重写成长篇范文。
-- 字数与格式按评分细则第 1、3 步处理，写进 wordNote；这项扣分不要重复算进 errors。`
+- 字数与格式按评分细则第 1、3 步处理，写进 wordNote；这项扣分不要重复算进 errors。
+- 美式/英式拼写都算正确：practice / practise、color / colour、organize / organise、center / centre 等不要当作错误，也不要因此扣分；四六级/考研作文不要求区分 practice 的名词/动词拼写。`
 }
 
 function userPrompt({ exam, prompt, text }) {
@@ -379,7 +381,8 @@ ${rubric ? `<rubric>\n${rubric}\n</rubric>\n\n` : ''}<output>
 - dimensions 的 max 总和必须等于 ${exam.max}。
 - errors 最多 8 条；same 类错误讲一次，其余归并。
 - improved 是参考译文，不是讲解；不要把它写成作文。
-- phrases 给 3~6 条，只挑能直接套用的词块和句型。`
+- phrases 给 3~6 条，只挑能直接套用的词块和句型。
+- 美式/英式拼写都算正确：practice / practise、color / colour、organize / organise 等不要当作错误，也不要因此扣分。`
 }
 
 function translationUserPrompt({ exam, direction, prompt, sourceText, text }) {
@@ -446,7 +449,7 @@ ${lastText.slice(0, 18_000)}
     lastText = text
     try {
       const parsed = extractJson(text)
-      const report = normalizeReport({
+      const report = filterSpellingVariantErrors(normalizeReport({
         ...parsed,
         kind,
         direction: direction.key,
@@ -460,7 +463,7 @@ ${lastText.slice(0, 18_000)}
         createdAt: new Date().toISOString(),
         model,
         coach: coach.name,
-      })
+      }))
       if (!report) throw new Error('批改结果为空')
       return { report, model, coach: coach.name }
     } catch (err) {

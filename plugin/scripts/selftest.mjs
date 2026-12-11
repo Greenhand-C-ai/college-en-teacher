@@ -12,6 +12,7 @@ import { fileURLToPath } from 'node:url'
 import { applyTypoCorrections } from '../index.js'
 import { contentStreamToText, docxToText, extractText, pdfToText, readZipEntries } from '../lib/extract.js'
 import { extractJson } from '../lib/grade.js'
+import { filterSpellingVariantErrors, isKnownVariant, isVariantPair } from '../lib/spelling.js'
 import { findTypoCandidates } from '../lib/typo.js'
 import {
   accumulateArticle,
@@ -364,6 +365,28 @@ check('批改 JSON：容忍前后说明、内部引号、漏逗号和末尾逗�
   assert.equal(parsed.errors[0].original, 'He said "hello" to me.')
   const fenced = extractJson('```json\n{"score": 8, "errors": []}\n```')
   assert.equal(fenced.score, 8)
+})
+
+check('美英拼写：practice/practise 不算错，也不进手滑预检', () => {
+  assert.equal(isKnownVariant('practise'), true)
+  assert.equal(isVariantPair('practice', 'practise'), true)
+  assert.equal(isVariantPair('practices', 'practises'), true)
+  assert.equal(isVariantPair('color', 'colour'), true)
+  assert.equal(isVariantPair('practice', 'practices'), false)
+  assert.equal(findTypoCandidates('I practise every day.').length, 0)
+  const report = normalizeReport({
+    score: { value: 10, max: 15 },
+    errors: [
+      { severity: 'minor', original: 'practice', correction: 'practise', reason: '拼写' },
+      { severity: 'minor', original: 'color', correction: 'colour', reason: '拼写' },
+      { severity: 'major', original: 'is', correction: 'are', reason: '主谓一致' },
+      { severity: 'minor', original: 'practice', correction: 'practices', reason: '单复数' },
+    ],
+  })
+  const filtered = filterSpellingVariantErrors(report)
+  assert.equal(filtered.errors.length, 2)
+  assert.equal(filtered.errors.some((item) => item.original === 'is'), true)
+  assert.equal(filtered.errors.some((item) => item.original === 'practice' && item.correction === 'practices'), true)
 })
 
 check('手滑拼写：只生成候选，确认后按范围修正', () => {

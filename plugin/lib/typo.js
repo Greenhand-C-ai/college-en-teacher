@@ -6,6 +6,7 @@
  * 先用本地规则缩小候选，再让模型结合上下文确认，避免“contact us”被误报。
  */
 import { callModel, extractJson } from './grade.js'
+import { isKnownVariant } from './spelling.js'
 
 const COMMON_WORDS = new Set(
   `a about above after again against all almost along already also although always am among an and another any are around as at away be because become been before being below between both but by can cannot could did do does doing down during each either else enough even ever every few first for from further get got had has have having he her here hers herself him himself his how however i if in into is it its itself just last least less let like made make many may me might more most much must my myself near need never new next no nor not now of off often on once one only or other our ours ourselves out over own perhaps quite rather really same she should since so some sometimes still such than that the their theirs them themselves then there these they thing this those though through thus to too toward under until up upon us very was we well were what when where whether which while who whom why will with within without would you your yours yourself yourselves`
@@ -76,6 +77,7 @@ export function findTypoCandidates(text) {
     const end = start + word.length
     if (word.length < 2 || word.length > 15) continue
     if (word !== word.toLowerCase()) continue
+    if (isKnownVariant(word)) continue
     if (seen.has(`${start}:${word}`)) continue
     seen.add(`${start}:${word}`)
     const commonToken = COMMON_WORDS.has(word)
@@ -102,6 +104,7 @@ const SYSTEM = `你是英语作文的“手滑拼写”预检器。只报告按�
 - 候选词在句子里说得通，就不要报告。例如 contact us 里的 us 是正确的。
 - 典型例子：It us important → is；teh → the；thier → their；recieve → receive。
 - 语法错误一律不报告，即使它明显不对。
+- 不要报告美式/英式拼写差异：practice / practise、color / colour、organize / organise、center / centre 等都属于可接受写法。
 只输出 JSON：{"typos":[{"original":"us","correction":"is","start":数字,"reason":"中文一句话"}]}
 start 必须使用候选列表里的 start。没有确定的手滑就返回 {"typos":[]}。`
 
