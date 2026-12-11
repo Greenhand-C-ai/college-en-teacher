@@ -10,6 +10,7 @@ import { tmpdir } from 'node:os'
 import { dirname, join, resolve } from 'node:path'
 import { fileURLToPath } from 'node:url'
 import { contentStreamToText, docxToText, extractText, pdfToText, readZipEntries } from '../lib/extract.js'
+import { extractJson } from '../lib/grade.js'
 import {
   accumulateArticle,
   accumulateEssay,
@@ -348,6 +349,16 @@ check('翻译：保存方向/原文，逐句分折算总分并进入积累', () 
   assert.equal(first.added, 2)
   assert.equal(state.units.find((unit) => unit.kind === 'essay').sourceDetail, '六级翻译')
   assert.equal(state.units.find((unit) => unit.kind === 'expression').sourceName, '节日翻译')
+})
+
+check('批改 JSON：容忍前后说明、内部引号、漏逗号和末尾逗号', () => {
+  const text = '{"score":12,"strengths":["A" "B"],"errors":[{"original":"He said "hello" to me."}],}\n\n以上是批改结果。'
+  const parsed = extractJson(text)
+  assert.equal(parsed.score, 12)
+  assert.deepEqual(parsed.strengths, ['A', 'B'])
+  assert.equal(parsed.errors[0].original, 'He said "hello" to me.')
+  const fenced = extractJson('```json\n{"score": 8, "errors": []}\n```')
+  assert.equal(fenced.score, 8)
 })
 
 check('积累单位：增删与默写记录', () => {

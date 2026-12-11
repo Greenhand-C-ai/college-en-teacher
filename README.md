@@ -162,7 +162,7 @@ node scripts/selftest.mjs
 node scripts/smoke.mjs
 ```
 
-当前自测：`20/20`；渲染冒烟：`36/36`。
+当前自测：`21/21`；渲染冒烟：`36/36`。
 
 ## 数据与隐私
 

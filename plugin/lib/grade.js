@@ -125,14 +125,160 @@ async function callModel(ctx, { system, user, maxTokens, signal }) {
   return { text, model: call.config.model }
 }
 
-/** 从模型输出里取 JSON：容忍代码块和前后说明文字。 */
+/**
+ * 从模型输出里取出第一个完整的 JSON 对象/数组。
+ *
+ * 不能简单用 `lastIndexOf('}')`：模型经常在 JSON 后面补一段中文说明，
+ * 末尾的括号会把说明文字一起切进来，报错位置看起来像 JSON 内部坏了。
+ * 这里用括号栈扫描，遇到字符串里的括号就跳过。
+ */
+function takeBalancedJson(text) {
+  const start = text.search(/[{[]/)
+  if (start < 0) return ''
+  const stack = []
+  let inString = false
+  let escaped = false
+  for (let index = start; index < text.length; index += 1) {
+    const char = text[index]
+    if (inString) {
+      if (escaped) escaped = false
+      else if (char === '\\') escaped = true
+      else if (char === '"') inString = false
+      continue
+    }
+    if (char === '"') {
+      inString = true
+      continue
+    }
+    if (char === '{') stack.push('}')
+    else if (char === '[') stack.push(']')
+    else if (char === '}' || char === ']') {
+      if (stack[stack.length - 1] !== char) continue
+      stack.pop()
+      if (stack.length === 0) return text.slice(start, index + 1)
+    }
+  }
+  return ''
+}
+
+/**
+ * 修复模型常见的 JSON 小毛病：
+ * - 字符串里没转义的英文双引号
+ * - 字符串里直接换行
+ * - 数组/对象最后多一个逗号
+ * - 数组元素之间漏逗号
+ *
+ * 只做“尽量救回来”的修复，不改变字段内容。
+ */
+export function repairModelJson(input) {
+  const text = String(input ?? '').replace(/^\uFEFF/u, '').replace(/\r\n?/gu, '\n')
+  let out = ''
+  let inString = false
+  let escaped = false
+  for (let index = 0; index < text.length; index += 1) {
+    const char = text[index]
+    if (inString) {
+      if (escaped) {
+        if ('"\\/bfnrt'.includes(char)) {
+          out += char
+          escaped = false
+          continue
+        }
+        if (char === 'u' && /^[0-9a-fA-F]{4}$/u.test(text.slice(index + 1, index + 5))) {
+          out += 'u'
+          escaped = false
+          continue
+        }
+        // 非法转义：把反斜杠本身转义，至少不让 JSON 解析器在这里停住
+        out += `\\${char}`
+        escaped = false
+        continue
+      }
+      if (char === '\\') {
+        out += '\\'
+        escaped = true
+        continue
+      }
+      if (char === '"') {
+        let next = index + 1
+        while (next < text.length && /\s/u.test(text[next])) next += 1
+        const following = text[next]
+        // 只有后面是结构符号时，这个引号才真的在收尾；否则它是正文里的引号。
+        // 后面紧跟另一个字符串（漏逗号）也按收尾处理，交给外层补逗号。
+        if (following === undefined || following === ':' || following === ',' || following === '}' || following === ']' || following === '"') {
+          out += '"'
+          inString = false
+        } else {
+          out += '\\"'
+        }
+        continue
+      }
+      if (char === '\n') {
+        out += '\\n'
+        continue
+      }
+      if (char === '\t') {
+        out += '\\t'
+        continue
+      }
+      if (char.charCodeAt(0) < 0x20) {
+        out += `\\u${char.charCodeAt(0).toString(16).padStart(4, '0')}`
+        continue
+      }
+      out += char
+      continue
+    }
+
+    if (char === '"') {
+      // 上一个有效字符如果是字符串收尾，说明这里漏了逗号
+      let previous = out.length - 1
+      while (previous >= 0 && /\s/u.test(out[previous])) previous -= 1
+      if (previous >= 0 && out[previous] === '"') out += ','
+      out += '"'
+      inString = true
+      continue
+    }
+    if (char === ',') {
+      let next = index + 1
+      while (next < text.length && /\s/u.test(text[next])) next += 1
+      if (text[next] === '}' || text[next] === ']') continue
+      out += ','
+      continue
+    }
+    out += char
+  }
+  if (escaped) out += '\\'
+  if (inString) out += '"'
+  return out
+}
+
+/** 从模型输出里取 JSON：容忍代码块、前后说明文字和常见格式瑕疵。 */
 export function extractJson(text) {
-  const fenced = /```(?:json)?\s*([\s\S]*?)```/.exec(text)
-  const body = fenced ? fenced[1] : text
-  const start = body.search(/[{[]/)
-  const end = Math.max(body.lastIndexOf('}'), body.lastIndexOf(']'))
-  if (start < 0 || end < start) throw new Error('模型没有按要求返回 JSON')
-  return JSON.parse(body.slice(start, end + 1))
+  const raw = String(text ?? '').replace(/^\uFEFF/u, '')
+  const fenced = Array.from(raw.matchAll(/```[a-zA-Z0-9_-]*\s*([\s\S]*?)```/gu), (match) => match[1])
+  const sources = fenced.length ? [...fenced, raw] : [raw]
+  let lastError = null
+  for (const source of sources) {
+    const start = source.search(/[{[]/u)
+    if (start < 0) continue
+    const tail = source.slice(start)
+    const repaired = repairModelJson(tail)
+    const candidates = [
+      takeBalancedJson(tail),
+      takeBalancedJson(repaired),
+      tail,
+      repaired,
+    ]
+    for (const candidate of candidates) {
+      if (!candidate) continue
+      try {
+        return JSON.parse(candidate)
+      } catch (error) {
+        lastError = error
+      }
+    }
+  }
+  throw new Error(`模型返回的 JSON 不合法：${lastError?.message ?? '没有找到 JSON 对象'}`)
 }
 
 function systemPrompt(coach, rubric, exam) {
@@ -275,11 +421,29 @@ export async function gradeEssay(ctx, { essay, version, signal }) {
       })
     : userPrompt({ exam, prompt: essay.prompt, text: version.text })
   let lastError = null
-  for (let attempt = 0; attempt < 2; attempt += 1) {
-    const asked = attempt === 0
-      ? user
-      : `${user}\n\n上一次的回答不是合法 JSON。这次只输出一个 JSON 对象，第一个字符必须是 {，最后一个字符必须是 }。`
+  let lastText = ''
+  for (let attempt = 0; attempt < 3; attempt += 1) {
+    let asked = user
+    if (attempt === 1) {
+      asked = `${user}\n\n上一次的回答不是合法 JSON（${lastError?.message ?? '格式错误'}）。这次只输出一个 JSON 对象：
+- 第一个字符必须是 {，最后一个字符必须是 }
+- 数组元素之间必须有逗号
+- 字符串内部不要出现英文双引号，需要引用时用「」
+- 字符串内部不要直接换行
+- 不要输出代码块，不要输出任何解释文字`
+    } else if (attempt === 2) {
+      asked = `下面是一次批改输出，它不是合法 JSON。请在不改变内容的前提下，把它修复成合法 JSON，只输出一个 JSON 对象，不要解释：
+- 补上漏掉的逗号
+- 给字符串内部未转义的英文双引号加反斜杠，或换成「」
+- 把字符串内部的直接换行改成 \\n
+- 去掉数组/对象末尾多余的逗号
+
+<bad_json>
+${lastText.slice(0, 18_000)}
+</bad_json>`
+    }
     const { text, model } = await callModel(ctx, { system, user: asked, maxTokens: 6000, signal })
+    lastText = text
     try {
       const parsed = extractJson(text)
       const report = normalizeReport({
