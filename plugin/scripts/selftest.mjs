@@ -14,9 +14,11 @@ import { extractJson } from '../lib/grade.js'
 import {
   accumulateArticle,
   accumulateEssay,
+  addAssistantMessage,
   addEssayVersion,
   addUnit,
   attachReport,
+  clearAssistant,
   normalizeReport,
   normalizeState,
   removeArticle,
@@ -359,6 +361,27 @@ check('批改 JSON：容忍前后说明、内部引号、漏逗号和末尾逗�
   assert.equal(parsed.errors[0].original, 'He said "hello" to me.')
   const fenced = extractJson('```json\n{"score": 8, "errors": []}\n```')
   assert.equal(fenced.score, 8)
+})
+
+check('小助手消息持久化，且积累可按当前版本词组覆盖', () => {
+  const state = normalizeState(undefined)
+  addAssistantMessage(state, 'user', '这句话怎么拆？')
+  addAssistantMessage(state, 'assistant', '先找主句。')
+  assert.equal(state.assistant.messages.length, 2)
+  assert.equal(state.assistant.messages[1].role, 'assistant')
+  const essay = saveEssay(state, { exam: 'cet6', prompt: 'Task', text: 'Reading is good.' })
+  const report = attachReport(state, essay.id, {
+    versionId: essay.versions[0].id,
+    score: { value: 10, max: 15 },
+    phrases: [{ text: 'old phrase', meaning: '旧词组' }],
+  })
+  accumulateEssay(state, essay.id, report.id, [
+    { text: 'a habit worth building', meaning: '值得养成的习惯', kind: 'expression' },
+  ])
+  assert.equal(state.units.some((unit) => unit.text === 'old phrase'), false)
+  assert.equal(state.units.some((unit) => unit.text === 'a habit worth building'), true)
+  clearAssistant(state)
+  assert.equal(state.assistant.messages.length, 0)
 })
 
 check('积累单位：增删与默写记录', () => {

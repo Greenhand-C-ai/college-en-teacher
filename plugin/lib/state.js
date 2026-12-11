@@ -111,7 +111,7 @@ function normalizeNote(note, textLength) {
   }
 }
 
-function normalizePhrase(phrase) {
+export function normalizePhrase(phrase) {
   if (!isObject(phrase)) return null
   const text = asString(phrase.text).trim()
   if (!text) return null
@@ -320,6 +320,21 @@ function normalizeDictation(row) {
   }
 }
 
+function normalizeAssistant(raw) {
+  const source = isObject(raw) ? raw : {}
+  const messages = asArray(source.messages)
+    .filter((message) => isObject(message))
+    .map((message) => ({
+      id: asString(message.id) || newId('am'),
+      role: message.role === 'assistant' ? 'assistant' : 'user',
+      text: asString(message.text).slice(0, 12000),
+      createdAt: asIso(message.createdAt),
+    }))
+    .filter((message) => message.text.trim())
+    .slice(-100)
+  return { messages }
+}
+
 /** 把任意来源（文件、旧版本、损坏内容）整理成当前状态形状。 */
 export function normalizeState(raw) {
   const source = isObject(raw) ? raw : {}
@@ -329,6 +344,7 @@ export function normalizeState(raw) {
     essays: asArray(source.essays).map(normalizeEssay).filter(Boolean),
     units: asArray(source.units).map(normalizeUnit).filter(Boolean),
     dictations: asArray(source.dictations).map(normalizeDictation).filter(Boolean).slice(-200),
+    assistant: normalizeAssistant(source.assistant),
   }
 }
 
@@ -491,11 +507,14 @@ export function attachReport(state, essayId, report) {
 }
 
 /** 作文/翻译、报告与好词好句按精读同样的规则进入积累。 */
-export function accumulateEssay(state, essayId, reportId) {
+export function accumulateEssay(state, essayId, reportId, phraseOverride) {
   const essay = state.essays.find((row) => row.id === essayId)
   if (!essay) throw new Error('找不到这篇作文或翻译')
   const report = essay.reports.find((row) => row.id === reportId) ?? essay.reports[0]
   if (!report) throw new Error('这篇内容还没有批改报告')
+  const override = Array.isArray(phraseOverride)
+    ? phraseOverride.map(normalizePhrase).filter(Boolean).slice(0, 20)
+    : null
   const kind = essay.kind === 'translation' ? 'translation' : 'writing'
   const exam = (kind === 'translation' ? TRANSLATION_EXAMS : EXAMS)[essay.exam]
     ?? (kind === 'translation' ? TRANSLATION_EXAMS : EXAMS).kaoyan
@@ -528,7 +547,7 @@ export function accumulateEssay(state, essayId, reportId) {
     score: { value: report.score.value, max: report.score.max },
     createdAt: new Date().toISOString(),
   })
-  for (const phrase of report.phrases) {
+  for (const phrase of override ?? report.phrases) {
     push({
       id: newId('un'),
       kind: phrase.kind,
@@ -586,4 +605,27 @@ export function saveDictation(state, input) {
   state.dictations.push(row)
   state.dictations = state.dictations.slice(-200)
   return row
+}
+
+/* -------------------------------------------------------------------------- */
+/* 小助手                                                                      */
+/* -------------------------------------------------------------------------- */
+
+export function addAssistantMessage(state, role, text) {
+  const body = asString(text).trim()
+  if (!body) throw new Error('小助手消息是空的')
+  if (!state.assistant) state.assistant = { messages: [] }
+  const message = {
+    id: newId('am'),
+    role: role === 'assistant' ? 'assistant' : 'user',
+    text: body.slice(0, 12000),
+    createdAt: new Date().toISOString(),
+  }
+  state.assistant.messages.push(message)
+  state.assistant.messages = state.assistant.messages.slice(-100)
+  return message
+}
+
+export function clearAssistant(state) {
+  state.assistant = { messages: [] }
 }

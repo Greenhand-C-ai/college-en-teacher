@@ -8,6 +8,7 @@
  *
  * 接口只接受本机（回环地址）的同源请求；不开放给远端，也不读写别人的数据。
  */
+import { assistantReply, suggestPhrases } from './lib/assistant.js'
 import { gradeEssay, loadCoach, resolveRoute } from './lib/grade.js'
 import { extractText } from './lib/extract.js'
 import {
@@ -20,9 +21,11 @@ import {
   UNIT_KINDS,
   accumulateArticle,
   accumulateEssay,
+  addAssistantMessage,
   addEssayVersion,
   addUnit,
   attachReport,
+  clearAssistant,
   removeArticle,
   removeEssay,
   removeUnit,
@@ -117,7 +120,10 @@ export function apply(ctx, rawConfig) {
         '/essay/delete': removeEssayRoute,
         '/essay/revision': revisionRoute,
         '/essay/grade': gradeRoute,
+        '/essay/phrases': phrasesRoute,
         '/essay/accumulate': accumulateEssayRoute,
+        '/assistant/chat': assistantChatRoute,
+        '/assistant/clear': assistantClearRoute,
         '/unit/add': addUnitRoute,
         '/unit/delete': removeUnitRoute,
         '/dictation/save': dictationRoute,
@@ -186,11 +192,52 @@ export function apply(ctx, rawConfig) {
     return { state, report: saved, essay: nextEssay, counts: severityCounts(saved) }
   }
 
+  async function phrasesRoute(body) {
+    const essayId = String(body?.id ?? '')
+    const snapshotState = await store.read()
+    const essay = snapshotState.essays.find((row) => row.id === essayId)
+    if (!essay) throw badRequest('找不到这篇作文或翻译')
+    const versionId = String(body?.versionId ?? '')
+    const version = essay.versions.find((row) => row.id === versionId) ?? essay.versions[essay.versions.length - 1]
+    if (!version) throw badRequest('这篇内容还没有正文')
+    const signal = AbortSignal.timeout(gradeTimeoutMs)
+    const result = await suggestPhrases(ctx, { essay, version, signal })
+    return { phrases: result.phrases, model: result.model, versionId: version.id }
+  }
+
   async function accumulateEssayRoute(body) {
     const result = await store.mutate((state) =>
-      accumulateEssay(state, String(body?.id ?? ''), String(body?.reportId ?? '')),
+      accumulateEssay(
+        state,
+        String(body?.id ?? ''),
+        String(body?.reportId ?? ''),
+        Array.isArray(body?.phrases) ? body.phrases : undefined,
+      ),
     )
     return { state: await store.read(), added: result.added }
+  }
+
+  async function assistantChatRoute(body) {
+    const text = String(body?.text ?? '').trim()
+    if (!text) throw badRequest('先输入问题')
+    if (text.length > 8000) throw badRequest('这次输入太长了，请分段问')
+    const snapshotState = await store.read()
+    const result = await assistantReply(ctx, {
+      state: snapshotState,
+      text,
+      refs: body?.context,
+      signal: AbortSignal.timeout(Math.min(gradeTimeoutMs, 180_000)),
+    })
+    await store.mutate((state) => {
+      addAssistantMessage(state, 'user', text)
+      addAssistantMessage(state, 'assistant', result.reply)
+    })
+    return { state: await store.read(), reply: result.reply, model: result.model }
+  }
+
+  async function assistantClearRoute() {
+    await store.mutate((state) => clearAssistant(state))
+    return { state: await store.read() }
   }
 
   async function addUnitRoute(body) {

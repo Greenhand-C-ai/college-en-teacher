@@ -42,6 +42,21 @@ window.__ModuleLoader__.load({
         'shell.storage': '数据保存在本机：{path}',
         'shell.saved': '已保存',
 
+        'assistant.title': '小助手',
+        'assistant.open': '小助手',
+        'assistant.close': '关闭小助手',
+        'assistant.placeholder': '问词汇、长难句、作文思路、翻译取舍…',
+        'assistant.send': '发送',
+        'assistant.thinking': '思考中…',
+        'assistant.clear': '清空',
+        'assistant.clearConfirm': '清空小助手对话？',
+        'assistant.empty': '我是你的英语学习小助手。可以问词汇、长难句、作文思路，也可以让我解释刚才的批改。',
+        'assistant.context': '带入当前内容',
+        'assistant.contextLabel': '当前：{label}',
+        'assistant.needInput': '先输入问题',
+        'assistant.error': '小助手出错了：{error}',
+        'assistant.noModel': '未连接模型，暂时不能使用小助手。',
+
         'reading.count': '{count} 篇',
         'reading.new': '新建精读',
         'reading.upload': '上传 docx / txt / pdf',
@@ -147,6 +162,14 @@ window.__ModuleLoader__.load({
         'essay.report.improved': '优化后的全文',
         'essay.report.detail': '逐处修改',
         'essay.report.phrases': '好词好句',
+        'essay.report.phrases.refresh': '按当前版本重新提取',
+        'essay.report.phrases.refreshing': '提取中…',
+        'essay.report.phrases.old': '这份报告对应旧版本；可以先按当前第 {n} 版重新提取词组，再收入积累。',
+        'essay.report.phrases.fromVersion': '词组来自第 {n} 版',
+        'essay.report.phrases.none': '这次没有可积累的词组',
+        'essay.report.phrases.selected': '已选 {count} 条',
+        'essay.report.phrases.select': '选择要积累的词组',
+        'essay.report.phrases.refreshFailed': '重新提取失败：{error}',
         'essay.report.close': '关闭',
         'essay.report.created': '{time} · {model}',
         'essay.report.coach': '批改标准：本机 english-coach',
@@ -264,6 +287,21 @@ window.__ModuleLoader__.load({
         'shell.storage': 'Saved on this computer: {path}',
         'shell.saved': 'Saved',
 
+        'assistant.title': 'Study assistant',
+        'assistant.open': 'Assistant',
+        'assistant.close': 'Close assistant',
+        'assistant.placeholder': 'Ask about vocabulary, long sentences, essay ideas, translation choices…',
+        'assistant.send': 'Send',
+        'assistant.thinking': 'Thinking…',
+        'assistant.clear': 'Clear',
+        'assistant.clearConfirm': 'Clear the assistant conversation?',
+        'assistant.empty': 'I am your English study assistant. Ask about vocabulary, long sentences, essay ideas, or the feedback you just received.',
+        'assistant.context': 'Include current content',
+        'assistant.contextLabel': 'Current: {label}',
+        'assistant.needInput': 'Type a question first',
+        'assistant.error': 'Assistant error: {error}',
+        'assistant.noModel': 'No model connected; the assistant is unavailable.',
+
         'reading.count': '{count} article(s)',
         'reading.new': 'New reading',
         'reading.upload': 'Upload docx / txt / pdf',
@@ -369,6 +407,14 @@ window.__ModuleLoader__.load({
         'essay.report.improved': 'Improved full text',
         'essay.report.detail': 'Line-by-line fixes',
         'essay.report.phrases': 'Useful phrases',
+        'essay.report.phrases.refresh': 'Re-extract from current version',
+        'essay.report.phrases.refreshing': 'Extracting…',
+        'essay.report.phrases.old': 'This report belongs to an older version. Re-extract phrases from version {n} before collecting them.',
+        'essay.report.phrases.fromVersion': 'Phrases from version {n}',
+        'essay.report.phrases.none': 'No phrases to collect this time',
+        'essay.report.phrases.selected': '{count} selected',
+        'essay.report.phrases.select': 'Choose phrases to collect',
+        'essay.report.phrases.refreshFailed': 'Could not re-extract: {error}',
         'essay.report.close': 'Close',
         'essay.report.created': '{time} · {model}',
         'essay.report.coach': 'Rubric: local english-coach',
@@ -1410,7 +1456,7 @@ window.__ModuleLoader__.load({
     /* 精读：列表                                                          */
     /* ------------------------------------------------------------------ */
 
-    function ReadingTab({ data, call, upload, say }) {
+    function ReadingTab({ data, call, upload, say, onViewArticle }) {
       const [mode, setMode] = useState('list')
       const [current, setCurrent] = useState('')
       const [error, setError] = useState('')
@@ -1419,6 +1465,7 @@ window.__ModuleLoader__.load({
       const openArticle = (id) => {
         setCurrent(id)
         setMode('view')
+        onViewArticle?.(id)
       }
 
       if (mode === 'new') {
@@ -1426,7 +1473,10 @@ window.__ModuleLoader__.load({
           call,
           upload,
           say,
-          onCancel: () => setMode('list'),
+          onCancel: () => {
+            setMode('list')
+            onViewArticle?.(null)
+          },
           onDone: (article) => {
             openArticle(article.id)
             say(t('shell.saved'))
@@ -1472,7 +1522,10 @@ window.__ModuleLoader__.load({
           article,
           call,
           say,
-          onBack: () => setMode('list'),
+          onBack: () => {
+            setMode('list')
+            onViewArticle?.(null)
+          },
           onEdit: () => setMode('edit'),
         })
       }
@@ -1495,7 +1548,17 @@ window.__ModuleLoader__.load({
           h('h2', { className: 'ew-page-title' }, t('tab.reading')),
           h('span', { className: 'ew-muted' }, t('reading.count', { count: articles.length })),
           h('span', { className: 'ew-grow' }),
-          h(Button, { variant: 'primary', onClick: () => setMode('new') }, `+ ${t('reading.new')}`),
+          h(
+            Button,
+            {
+              variant: 'primary',
+              onClick: () => {
+                setMode('new')
+                onViewArticle?.(null)
+              },
+            },
+            `+ ${t('reading.new')}`,
+          ),
         ),
         error ? h('p', { className: 'ew-alert' }, error) : null,
         articles.length
@@ -1560,13 +1623,55 @@ window.__ModuleLoader__.load({
 
     function ReportDialog({ report, essay, call, say, onClose }) {
       const isTranslation = report.kind === 'translation'
+      const latestVersion = essay.versions[essay.versions.length - 1]
+      const latestVersionIndex = essay.versions.length
       const [accumulating, setAccumulating] = useState(false)
       const [error, setError] = useState('')
+      const [refreshing, setRefreshing] = useState(false)
+      const [phraseError, setPhraseError] = useState('')
+      const [phraseVersion, setPhraseVersion] = useState(report.versionId || latestVersion?.id || '')
+      const [phraseRows, setPhraseRows] = useState(() =>
+        (report.phrases ?? []).map((phrase, index) => ({ ...phrase, key: phrase.id || `p-${index}`, selected: true })),
+      )
+      const phraseVersionIndex = Math.max(
+        0,
+        essay.versions.findIndex((row) => row.id === phraseVersion),
+      )
+      const selectedPhrases = phraseRows
+        .filter((phrase) => phrase.selected)
+        .map(({ key, selected, ...phrase }) => phrase)
+      const reportIsOld = Boolean(report.versionId && latestVersion?.id && report.versionId !== latestVersion.id)
+
+      const refreshPhrases = async () => {
+        if (!latestVersion) return
+        setRefreshing(true)
+        setPhraseError('')
+        try {
+          const payload = await call('/essay/phrases', { id: essay.id, versionId: latestVersion.id })
+          const rows = (payload.phrases ?? []).map((phrase, index) => ({
+            ...phrase,
+            key: phrase.id || `p-${Date.now()}-${index}`,
+            selected: true,
+          }))
+          setPhraseRows(rows)
+          setPhraseVersion(payload.versionId || latestVersion.id)
+          say(t('essay.report.phrases.fromVersion', { n: latestVersionIndex }))
+        } catch (err) {
+          setPhraseError(t('essay.report.phrases.refreshFailed', { error: err instanceof Error ? err.message : String(err) }))
+        } finally {
+          setRefreshing(false)
+        }
+      }
+
       const accumulate = async () => {
         setAccumulating(true)
         setError('')
         try {
-          const payload = await call('/essay/accumulate', { id: essay.id, reportId: report.id })
+          const payload = await call('/essay/accumulate', {
+            id: essay.id,
+            reportId: report.id,
+            phrases: selectedPhrases,
+          })
           say(payload.added > 0 ? t('accumulate.done', { count: payload.added }) : t('accumulate.unchanged'))
         } catch (err) {
           setError(err instanceof Error ? err.message : String(err))
@@ -1735,25 +1840,60 @@ window.__ModuleLoader__.load({
                 ),
               )
             : null,
-          report.phrases.length
-            ? h(
-                'section',
-                { className: 'ew-report-block' },
-                h('h4', { className: 'ew-report-h' }, t('essay.report.phrases')),
-                h(
+          h(
+            'section',
+            { className: 'ew-report-block' },
+            h(
+              'div',
+              { className: 'ew-phrase-head' },
+              h('h4', { className: 'ew-report-h' }, t('essay.report.phrases')),
+              h(
+                Button,
+                { size: 'sm', onClick: refreshPhrases, disabled: refreshing || !latestVersion },
+                refreshing ? t('essay.report.phrases.refreshing') : t('essay.report.phrases.refresh'),
+              ),
+            ),
+            reportIsOld
+              ? h('p', { className: 'ew-hint' }, t('essay.report.phrases.old', { n: latestVersionIndex }))
+              : null,
+            phraseRows.length
+              ? h(
                   'ul',
                   { className: 'ew-phrase-list' },
-                  report.phrases.map((phrase, index) =>
+                  phraseRows.map((phrase, index) =>
                     h(
-                      'li',
-                      { key: index, className: 'ew-phrase' },
+                      'label',
+                      {
+                        key: phrase.key || index,
+                        className: cx('ew-phrase', 'ew-phrase-pick', phrase.selected ? 'is-picked' : ''),
+                      },
+                      h('input', {
+                        type: 'checkbox',
+                        checked: phrase.selected,
+                        onChange: () =>
+                          setPhraseRows((rows) =>
+                            rows.map((row, rowIndex) =>
+                              rowIndex === index ? { ...row, selected: !row.selected } : row,
+                            ),
+                          ),
+                        'aria-label': t('essay.report.phrases.select'),
+                      }),
                       h('span', { className: 'ew-phrase-text' }, phrase.text),
                       phrase.meaning ? h('span', { className: 'ew-phrase-meaning' }, phrase.meaning) : null,
                     ),
                   ),
-                ),
-              )
-            : null,
+                )
+              : h(Empty, { text: t('essay.report.phrases.none') }),
+            h(
+              'div',
+              { className: 'ew-phrase-foot' },
+              h('span', { className: 'ew-hint' }, t('essay.report.phrases.selected', { count: selectedPhrases.length })),
+              phraseVersionIndex >= 0
+                ? h('span', { className: 'ew-hint' }, t('essay.report.phrases.fromVersion', { n: phraseVersionIndex + 1 }))
+                : null,
+            ),
+            phraseError ? h('p', { className: 'ew-alert' }, phraseError) : null,
+          ),
           report.improved
             ? h(
                 'details',
@@ -2122,7 +2262,7 @@ window.__ModuleLoader__.load({
     /* 作文：列表与新建                                                    */
     /* ------------------------------------------------------------------ */
 
-    function EssayTab({ data, call, say, initialOpen, onOpened }) {
+    function EssayTab({ data, call, say, initialOpen, onOpened, onViewEssay }) {
       const [mode, setMode] = useState('list')
       const [current, setCurrent] = useState('')
       const [kind, setKind] = useState('writing')
@@ -2146,12 +2286,14 @@ window.__ModuleLoader__.load({
         if (target?.kind === 'translation') setKind('translation')
         setCurrent(initialOpen)
         setMode('view')
+        onViewEssay?.(initialOpen)
         onOpened?.()
       }, [initialOpen, onOpened])
 
       const openEssay = (id) => {
         setCurrent(id)
         setMode('view')
+        onViewEssay?.(id)
       }
 
       const create = async () => {
@@ -2197,7 +2339,16 @@ window.__ModuleLoader__.load({
             h(Button, { onClick: () => setMode('list') }, t('common.back')),
           )
         }
-        return h(EssayView, { essay, data, call, say, onBack: () => setMode('list') })
+        return h(EssayView, {
+          essay,
+          data,
+          call,
+          say,
+          onBack: () => {
+            setMode('list')
+            onViewEssay?.(null)
+          },
+        })
       }
 
       if (mode === 'new') {
@@ -2353,6 +2504,7 @@ window.__ModuleLoader__.load({
               onClick: () => {
                 setForm((current) => ({ ...current, kind }))
                 setMode('new')
+                onViewEssay?.(null)
               },
             },
             `+ ${t(kind === 'translation' ? 'essay.newTranslation' : 'essay.new')}`,
@@ -2740,6 +2892,138 @@ window.__ModuleLoader__.load({
     }
 
     /* ------------------------------------------------------------------ */
+    /* 小助手                                                              */
+    /* ------------------------------------------------------------------ */
+
+    function AssistantPanel({ open, onClose, data, call, say, context }) {
+      const [input, setInput] = useState('')
+      const [busy, setBusy] = useState(false)
+      const [error, setError] = useState('')
+      const [includeContext, setIncludeContext] = useState(true)
+      const scrollRef = useRef(null)
+      const messages = data.state.assistant?.messages ?? []
+      const article = context?.articleId
+        ? data.state.articles.find((row) => row.id === context.articleId)
+        : null
+      const essay = context?.essayId
+        ? data.state.essays.find((row) => row.id === context.essayId)
+        : null
+      const contextLabel = article?.title || essay?.title
+        || (essay ? (essay.kind === 'translation' ? t('essay.kind.translation') : t('essay.kind.writing')) : '')
+
+      useEffect(() => {
+        if (!open) return
+        const node = scrollRef.current
+        if (node) node.scrollTop = node.scrollHeight
+      }, [open, messages.length, busy])
+
+      if (!open) return null
+
+      const send = async () => {
+        const text = input.trim()
+        if (!text) {
+          say(t('assistant.needInput'))
+          return
+        }
+        if (!data.model) {
+          setError(t('assistant.noModel'))
+          return
+        }
+        setBusy(true)
+        setError('')
+        try {
+          await call('/assistant/chat', {
+            text,
+            context: includeContext ? context : undefined,
+          })
+          setInput('')
+        } catch (err) {
+          setError(t('assistant.error', { error: err instanceof Error ? err.message : String(err) }))
+        } finally {
+          setBusy(false)
+        }
+      }
+
+      const clear = async () => {
+        if (!window.confirm(t('assistant.clearConfirm'))) return
+        setBusy(true)
+        setError('')
+        try {
+          await call('/assistant/clear', {})
+        } catch (err) {
+          setError(t('assistant.error', { error: err instanceof Error ? err.message : String(err) }))
+        } finally {
+          setBusy(false)
+        }
+      }
+
+      return h(
+        'aside',
+        { className: 'ew-assistant', 'aria-label': t('assistant.title') },
+        h(
+          'div',
+          { className: 'ew-assistant-head' },
+          h('strong', null, `✦ ${t('assistant.title')}`),
+          data.model ? h('span', { className: 'ew-assistant-model' }, data.model.label) : null,
+          h('span', { className: 'ew-grow' }),
+          messages.length ? h(Button, { size: 'sm', onClick: clear, disabled: busy }, t('assistant.clear')) : null,
+          h('button', { type: 'button', className: 'ew-link-btn', onClick: onClose, 'aria-label': t('assistant.close') }, '×'),
+        ),
+        h(
+          'div',
+          { className: 'ew-assistant-body', ref: scrollRef },
+          messages.length
+            ? messages.map((message) =>
+                h(
+                  'div',
+                  { key: message.id, className: cx('ew-msg', message.role === 'assistant' ? 'is-assistant' : 'is-user') },
+                  h('p', { className: 'ew-msg-text' }, message.text),
+                ),
+              )
+            : h('div', { className: 'ew-assistant-empty' }, t('assistant.empty')),
+          busy ? h('div', { className: 'ew-msg is-assistant is-busy' }, t('assistant.thinking')) : null,
+        ),
+        h(
+          'div',
+          { className: 'ew-assistant-foot' },
+          contextLabel
+            ? h(
+                'label',
+                { className: 'ew-assistant-context' },
+                h('input', {
+                  type: 'checkbox',
+                  checked: includeContext,
+                  onChange: (event) => setIncludeContext(event.target.checked),
+                }),
+                t('assistant.context'),
+                h('span', null, t('assistant.contextLabel', { label: contextLabel })),
+              )
+            : null,
+          error ? h('p', { className: 'ew-alert' }, error) : null,
+          h('textarea', {
+            className: 'ew-textarea',
+            rows: 2,
+            value: input,
+            placeholder: t('assistant.placeholder'),
+            onChange: (event) => setInput(event.target.value),
+            onKeyDown: (event) => {
+              if ((event.ctrlKey || event.metaKey) && event.key === 'Enter') {
+                event.preventDefault()
+                void send()
+              }
+            },
+          }),
+          h(
+            'div',
+            { className: 'ew-assistant-actions' },
+            h('span', { className: 'ew-hint' }, 'Ctrl+Enter'),
+            h(Button, { variant: 'primary', size: 'sm', onClick: send, disabled: busy }, t('assistant.send')),
+          ),
+        ),
+      )
+    }
+
+    /* ------------------------------------------------------------------ */
     /* 根组件                                                              */
     /* ------------------------------------------------------------------ */
 
@@ -2747,6 +3031,9 @@ window.__ModuleLoader__.load({
       const { data, error, notice, load, call, upload, say } = useWorkbench()
       const [tab, setTab] = useState('reading')
       const [openEssayId, setOpenEssayId] = useState('')
+      const [activeArticleId, setActiveArticleId] = useState('')
+      const [activeEssayId, setActiveEssayId] = useState('')
+      const [assistantOpen, setAssistantOpen] = useState(false)
       const [, bumpLocale] = useState(0)
 
       useEffect(() => {
@@ -2834,22 +3121,48 @@ window.__ModuleLoader__.load({
             { className: cx('ew-chip', data.coach.available ? 'is-ok' : 'is-warn') },
             data.coach.available ? t('shell.coachReady') : t('shell.coachMissing'),
           ),
+          h(
+            Button,
+            {
+              size: 'sm',
+              variant: assistantOpen ? 'primary' : undefined,
+              onClick: () => setAssistantOpen((value) => !value),
+            },
+            `✦ ${t('assistant.open')}`,
+          ),
           h(Button, { size: 'sm', onClick: goConversation }, `← ${t('shell.back')}`),
         ),
         h(
           'div',
           { className: 'ew-body' },
-          tab === 'reading'
-            ? h(ReadingTab, { data, call, upload, say })
-            : tab === 'essay'
-              ? h(EssayTab, {
-                  data,
-                  call,
-                  say,
-                  initialOpen: openEssayId,
-                  onOpened: () => setOpenEssayId(''),
-                })
-              : h(AccumulationTab, { data, call, say, onOpenEssay: openEssay }),
+          h(
+            'div',
+            { className: 'ew-main' },
+            tab === 'reading'
+              ? h(ReadingTab, { data, call, upload, say, onViewArticle: setActiveArticleId })
+              : tab === 'essay'
+                ? h(EssayTab, {
+                    data,
+                    call,
+                    say,
+                    initialOpen: openEssayId,
+                    onOpened: () => setOpenEssayId(''),
+                    onViewEssay: setActiveEssayId,
+                  })
+                : h(AccumulationTab, { data, call, say, onOpenEssay: openEssay }),
+          ),
+          h(AssistantPanel, {
+            open: assistantOpen,
+            onClose: () => setAssistantOpen(false),
+            data,
+            call,
+            say,
+            context: {
+              tab,
+              articleId: tab === 'reading' ? activeArticleId : '',
+              essayId: tab === 'essay' ? activeEssayId : '',
+            },
+          }),
         ),
         notice ? h('div', { className: 'ew-toast', role: 'status' }, notice) : null,
         error ? h('div', { className: 'ew-toast is-error', role: 'alert' }, t('common.error', { error })) : null,
@@ -2877,7 +3190,22 @@ window.__ModuleLoader__.load({
 .ew-tab{appearance:none;border:0;background:transparent;color:var(--dsw-alias-label-secondary);padding:5px 14px;border-radius:999px;cursor:pointer;font:inherit;font-weight:500}
 .ew-tab:hover{background:var(--dsw-alias-interactive-bg-hover)}
 .ew-tab.is-on{background:var(--dsw-alias-bg-layer-1);color:var(--dsw-alias-label-primary);box-shadow:var(--dsw-elevation-soft)}
-.ew-body{flex:1;min-height:0;overflow:auto}
+.ew-body{flex:1;min-height:0;display:flex;min-width:0}
+.ew-main{flex:1;min-height:0;overflow:auto;min-width:0}
+.ew-assistant{width:360px;flex:0 0 360px;min-height:0;display:flex;flex-direction:column;border-left:1px solid var(--dsw-alias-border-l1);background:var(--dsw-alias-bg-layer-1)}
+.ew-assistant-head{display:flex;align-items:center;gap:8px;padding:11px 14px;border-bottom:1px solid var(--dsw-alias-border-l1);font-size:13px}
+.ew-assistant-model{font-size:10.5px;color:var(--dsw-alias-label-tertiary);padding:1px 6px;border-radius:999px;background:var(--dsw-alias-bg-layer-2)}
+.ew-assistant-body{flex:1;min-height:0;overflow:auto;padding:12px;display:flex;flex-direction:column;gap:9px}
+.ew-assistant-empty{font-size:12px;line-height:1.75;color:var(--dsw-alias-label-tertiary);padding:10px 4px}
+.ew-msg{max-width:92%;padding:8px 10px;border-radius:11px;font-size:12.5px;line-height:1.7}
+.ew-msg.is-assistant{align-self:flex-start;background:var(--dsw-alias-bg-layer-2);border:1px solid var(--dsw-alias-border-l1)}
+.ew-msg.is-user{align-self:flex-end;background:var(--dsw-alias-interactive-bg-hover-accent);border:1px solid var(--dsw-alias-brand-primary)}
+.ew-msg.is-busy{color:var(--dsw-alias-label-tertiary)}
+.ew-msg-text{margin:0;white-space:pre-wrap;overflow-wrap:anywhere}
+.ew-assistant-foot{display:flex;flex-direction:column;gap:7px;padding:10px 12px;border-top:1px solid var(--dsw-alias-border-l1)}
+.ew-assistant-context{display:flex;align-items:center;gap:5px;flex-wrap:wrap;font-size:10.5px;color:var(--dsw-alias-label-tertiary)}
+.ew-assistant-context input{accent-color:var(--dsw-alias-brand-primary)}
+.ew-assistant-actions{display:flex;align-items:center;justify-content:space-between;gap:8px}
 .ew-page{display:flex;flex-direction:column;gap:14px;padding:20px;max-width:1320px;margin:0 auto;width:100%;box-sizing:border-box}
 .ew-page-head,.ew-form-head{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
 .ew-page-title{font-size:17px;font-weight:600;margin:0}
@@ -2970,6 +3298,12 @@ window.__ModuleLoader__.load({
 .ew-section-title{margin:0 0 6px;font-size:13px;font-weight:600}
 .ew-phrase-list{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:6px}
 .ew-phrase{display:flex;align-items:baseline;gap:8px;flex-wrap:wrap;padding:6px 9px;border-radius:8px;background:var(--dsw-alias-bg-layer-2)}
+.ew-phrase-head{display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap}
+.ew-phrase-head .ew-report-h{margin:0}
+.ew-phrase-foot{display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap}
+.ew-phrase-pick{cursor:pointer;border:1px solid transparent}
+.ew-phrase-pick.is-picked{border-color:var(--dsw-alias-border-l2);background:var(--dsw-alias-bg-layer-2)}
+.ew-phrase-pick input{accent-color:var(--dsw-alias-brand-primary);cursor:pointer}
 .ew-phrase-text{font-weight:600;font-size:12.5px;overflow-wrap:anywhere}
 .ew-phrase-meaning{color:var(--dsw-alias-label-secondary);font-size:12px;overflow-wrap:anywhere}
 .ew-phrase-form{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr) 130px auto;gap:8px;align-items:center}
@@ -3103,6 +3437,11 @@ details[open].ew-report-block>summary::before{content:'▾ '}
   .ew-notes,.ew-reports{border-left:0;border-top:1px dashed var(--dsw-alias-border-l2)}
   .ew-form-grid{grid-template-columns:minmax(0,1fr)}
   .ew-phrase-form{grid-template-columns:minmax(0,1fr)}
+  .ew-assistant{width:320px;flex-basis:320px}
+}
+@media (max-width:820px){
+  .ew-body{flex-direction:column}
+  .ew-assistant{width:auto;flex:0 0 46%;border-left:0;border-top:1px solid var(--dsw-alias-border-l1)}
 }
 `
 

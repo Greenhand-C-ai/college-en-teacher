@@ -102,7 +102,7 @@ export async function resolveRoute(ctx) {
 }
 
 /** 跑一次模型，返回完整文本。 */
-async function callModel(ctx, { system, user, maxTokens, signal }) {
+export async function callModel(ctx, { system, user, maxTokens, signal }) {
   const llm = ctx.get('llm')
   if (!llm) throw new Error('当前没有可用的模型连接')
   const route = await resolveRoute(ctx)
